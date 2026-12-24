@@ -1,7 +1,8 @@
 const board = document.querySelector('.lesson')
 const message = board.querySelector('#prompt')
 const next = board.querySelector('.continue')
-const tiles = [...board.querySelectorAll('.first-tiles button')]
+const rack = board.querySelector('.first-tiles')
+const tiles = [...rack.querySelectorAll('button')]
 const firstRow = tiles.map((button) => {
   const image = button.querySelector('img')
   return [image.getAttribute('src'), image.alt]
@@ -63,11 +64,34 @@ const lessons = [
   },
 ]
 
+// The cat sits a little to the right of the middle tile.
+function watch(index) {
+  board.style.setProperty('--direction', [-1, -0.8, -0.45, 0.08, 0.7][index])
+  board.toggleAttribute('data-watching', true)
+}
+
+function rest() {
+  board.removeAttribute('data-watching')
+}
+
+rack.onpointerleave = (event) => {
+  if (event.pointerType !== 'touch') rest()
+}
+rack.onfocusout = rest
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    board.toggleAttribute('data-paused', !entry.isIntersecting)
+  })
+  observer.observe(board)
+}
+
 let step = 0
 let picked = []
 
 function choose(index) {
   if (!next.hidden || picked.includes(index)) return
+  watch(index)
   const lesson = lessons[step]
   const correct = lesson.ordered ? lesson.answers[picked.length] === index : lesson.answers.includes(index)
   if (!correct) {
@@ -75,7 +99,6 @@ function choose(index) {
     message.textContent = (lesson.ordered && lesson.progress?.[picked.length - 1]) || lesson.hint
     return
   }
-  board.classList.add('started')
   picked.push(index)
   tiles[index].setAttribute('aria-pressed', 'true')
   if (picked.length < lesson.answers.length) {
@@ -93,6 +116,7 @@ function choose(index) {
 }
 
 tiles.forEach((button, index) => {
+  button.onfocus = button.onpointerenter = () => watch(index)
   button.onclick = () => choose(index)
   button.onanimationend = () => button.classList.remove('nudge')
 })
@@ -101,7 +125,7 @@ next.onclick = () => {
   step = (step + 1) % lessons.length
   picked = []
   board.classList.remove('complete', 'discard')
-  board.classList.toggle('started', step !== 0)
+  rest()
   next.hidden = true
   const lesson = lessons[step]
   message.textContent = lesson.prompt

@@ -29,6 +29,7 @@
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="lesson.css" />
     <script type="module" src="js/chrome.js"></script>
     <script type="module" src="js/lesson.js"></script>
     <script type="module" src="js/gallery.js"></script>
@@ -42,31 +43,133 @@
         <h1 id="headline">Want to play<br /><em>mahjong?</em></h1>
         <div class="lesson" aria-label="Learn your first mahjong tiles" role="group">
           <div class="scene">
-            <img
-              class="teacher"
-              src="assets/art/cat-coach.webp"
-              alt="A smiling ginger cat in a green jacket waves hello."
-              width="984"
-              height="900"
-              fetchpriority="high"
-            />
-            <img class="cheer" src="assets/art/cheer.svg" alt="" width="680" height="500" />
-            <svg
-              class="pointer"
-              aria-hidden="true"
-              viewBox="0 0 680 500"
-              fill="none"
-              stroke="#396956"
-              stroke-width="4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M160 229Q167 264 204 274" stroke-dasharray="9 11" />
-              <path d="M185 284L205 274L194 254" />
+            <!-- prettier-ignore -->
+            <svg class="coach" viewBox="0 0 680 500" role="img" aria-label="The ginger cat from One Bamboo, wearing round green glasses and waving a paw." fill="none" stroke="#203831" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <defs>
+                <g id="tea-petal" fill="#cf4936" stroke="none">
+                  <path d="M0 0C-8-5-3-11 0-7C4-11 7-5 0 0"/>
+                </g>
+              </defs>
+
+              <!-- Jacket, collar and knotted button -->
+              <path fill="#246651" d="M281 307C291 243 322 208 375 201L491 198Q533 201 553 239L573 298Z"/>
+              <path fill="#134c3f" stroke="none" d="M356 228L501 211Q502 241 439 260Q388 258 356 228"/>
+              <path fill="#ffedc6" d="M379 214L453 212L418 258Z"/>
+              <path d="M368 222L412 260M472 228L434 254" stroke="#fbdda2" stroke-width="5"/>
+              <path d="M421 257L421 275M358 253L352 283"/>
+              <path fill="#ffcb59" stroke-width="2.6" d="M411 260C396 251 391 267 402 268L430 267C444 269 442 254 430 260Z"/>
+              <circle cx="418" cy="263" r="5.8" fill="#ffd45f" stroke-width="2.5"/>
+
+              <!-- The waving arm pivots from the elbow, the paw from the cuff -->
+              <g class="arm">
+                <g transform="translate(16 0)">
+                  <g class="wave">
+                    <path fill="#ed9253" d="M548 220L553 188C548 175 548 152 562 151C564 135 586 134 591 146C605 141 613 151 613 160C629 166 617 192 604 201L598 234Z"/>
+                    <path fill="#fff0cb" stroke="none" d="M553 173Q551 153 564 153L570 156C560 136 591 134 589 154C598 138 616 153 606 166C625 153 624 191 595 198C572 205 554 194 553 173"/>
+                    <path d="M562 150L564 158M591 146L591 154M614 160L609 166" stroke-width="3.2"/>
+                    <g fill="#d85a44" stroke="none">
+                      <ellipse cx="563" cy="167" rx="4.5" ry="6"/>
+                      <ellipse cx="579" cy="155" rx="5" ry="6.7" transform="rotate(-7 579 155)"/>
+                      <ellipse cx="600" cy="160" rx="4.7" ry="6.3" transform="rotate(15 600 160)"/>
+                      <ellipse cx="607" cy="175" rx="4.5" ry="5.6" transform="rotate(32 607 175)"/>
+                      <path d="M570 178C575 166 587 165 591 174C600 187 591 193 584 189Q580 186 575 187Q562 188 570 178"/>
+                    </g>
+                  </g>
+                </g>
+                <path d="M503 232Q516 238 554 199L628 224C603 294 556 307 505 279" fill="#246651"/>
+                <path d="M553 197Q591 204 631 225L623 241Q591 223 546 215Z" fill="#ffedc6"/>
+                <path d="M556 230Q550 239 542 244" stroke-width="3"/>
+              </g>
+
+              <g class="nod">
+                <g class="look">
+                  <g transform="rotate(-5 423 164)">
+                    <!-- Independent ears tuck behind the cheek contour -->
+                    <g class="left-ear">
+                      <path fill="#f09a55" d="M310 125C305 93 303 44 307 26C309 17 314 16 321 20Q345 31 382 64L329 140Z"/>
+                      <path fill="#ed785e" stroke="none" d="M322 95Q316 77 319 40Q338 49 359 72Z"/>
+                      <path d="M320 39L334 48" stroke-width="2.5"/>
+                    </g>
+                    <g class="right-ear">
+                      <path fill="#f09a55" d="M458 61C491 32 515 16 523 17C535 20 540 87 535 128L502 141Z"/>
+                      <path fill="#ed785e" stroke="none" d="M475 73Q503 47 519 38Q524 71 521 99Z"/>
+                      <path d="M506 47L519 38" stroke-width="2.5"/>
+                    </g>
+                    <!-- The crown, cheeks and cream bib -->
+                    <path fill="#f09a55" stroke="none" d="M311 111L360 63Q417 34 480 61L533 105C570 165 532 231 431 235C347 238 303 205 300 162C299 142 302 130 311 111Z"/>
+                    <path fill="#f09a55" stroke="none" d="M311 99L331 82L366 58Q421 79 480 58L532 95L534 112L310 127Z"/>
+                    <path fill="#fff1cf" stroke="none" d="M311 188C319 161 344 163 376 158C404 154 399 122 418 122C437 122 435 154 467 159C492 162 518 162 532 186C517 214 479 232 430 234C371 239 328 221 311 188Z"/>
+                    <g fill="#bf532d" stroke="none">
+                      <path d="M384 54Q389 51 399 51C404 88 392 91 384 55"/>
+                      <path d="M412 49Q421 47 428 49C427 104 411 98 412 49"/>
+                      <path d="M442 50L458 53C447 94 439 82 442 50"/>
+                      <path d="M304 129C337 136 333 148 301 142ZM300 153C326 150 325 161 301 166Z"/>
+                      <path d="M539 123C509 133 510 144 544 136ZM546 146C517 148 516 157 546 158Z"/>
+                    </g>
+                    <path d="M360 63Q417 34 480 61M311 111C300 129 298 144 300 162C303 205 347 238 431 235C532 231 570 165 533 105"/>
+                    <!-- Whiskers -->
+                    <path d="M327 171Q302 160 269 160M329 182Q299 180 278 189M337 193Q309 201 298 212M516 166Q540 157 553 157M518 179Q537 179 550 184M509 195Q525 197 540 205" stroke-width="3.4"/>
+                    <g class="glasses">
+                      <g fill="#fffbdf" fill-opacity=".65" stroke="#153c36" stroke-width="5.6">
+                        <path d="M329 134C329 79 412 79 411 135C411 188 330 191 329 134Z"/>
+                        <path d="M434 134C433 78 514 77 515 131C516 187 435 188 434 134Z"/>
+                      </g>
+                      <path d="M411 127Q423 119 434 127M329 123L309 113M514 121L534 107" stroke-width="5.4"/>
+                      <g stroke="#fff9e6" stroke-width="4">
+                        <path d="M341 124Q344 113 356 109M446 122Q450 112 460 108"/>
+                      </g>
+                      <g class="eyes" stroke="none" fill="#1c342e">
+                        <g class="pupils">
+                          <ellipse cx="374" cy="139" rx="9.5" ry="14"/>
+                          <ellipse cx="471" cy="137" rx="9.5" ry="14"/>
+                        </g>
+                      </g>
+                      <path class="closed-eyes" d="M362 143Q374 129 386 142M459 141Q471 127 483 140" stroke-width="5"/>
+                    </g>
+                    <path d="M414 157Q413 154 417 154H430Q434 155 431 158L424 165Q422 167 420 164Z" fill="#203831" stroke-width="1.8"/>
+                    <g class="little-smile">
+                      <path d="M422 164V171Q413 183 404 172M422 171Q432 182 441 171" stroke-width="3.4"/>
+                    </g>
+                    <g class="big-smile">
+                      <path d="M405 172Q422 178 441 170C440 201 410 203 405 172Z" fill="#8a3823" stroke-width="3.3"/>
+                      <path d="M414 186Q423 179 433 185Q423 196 414 186Z" fill="#ff9778" stroke="none"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Table and tea -->
+              <path d="M18 425Q27 413 56 296Q65 271 99 271L589 270Q618 270 627 302L659 424Q677 483 635 483L53 485Q7 485 18 425Z" fill="#173f35"/>
+              <path d="M18 423L58 296Q65 272 96 271L592 270Q618 270 628 307L661 422Q675 465 638 467L50 468Q3 469 18 423Z" fill="#3a8870"/>
+              <path d="M34 421L72 300Q78 284 102 284L586 283Q608 283 614 304L649 429Q657 454 630 454L48 455Q23 455 34 421Z" stroke="#f1c157" stroke-width="2.8"/>
+              <path fill="#1b5c49" d="M61 429C68 407 598 411 620 427C635 452 66 456 61 429" stroke="none"/>
+              <g class="tea" stroke-width="3.1">
+                <ellipse cx="162" cy="283" rx="60" ry="8" fill="#1b5c49" stroke="none"/>
+                <path fill="#fff6dc" d="M98 267Q101 287 157 287C190 287 215 282 219 267Z"/>
+                <ellipse fill="#fffdf2" cx="158" cy="267" rx="60" ry="9"/>
+                <path fill="#fffdf2" fill-rule="evenodd" d="M126 226C91 206 84 254 132 259ZM122 233C102 221 101 245 126 249Z"/>
+                <path fill="#fff9e9" d="M120 223Q121 274 159 274Q197 274 199 223Z"/>
+                <ellipse fill="#c97e48" cx="159.5" cy="223" rx="39.5" ry="7.6"/>
+                <path d="M127 223Q156 215 192 223" stroke="#fff8e6" stroke-width="3.3"/>
+                <path d="M125 235Q158 244 194 235M139 262Q158 267 181 262" stroke="#278067" stroke-width="2.6"/>
+                <g transform="translate(160 251) scale(1.06)">
+                  <use href="#tea-petal"/><use href="#tea-petal" transform="rotate(72)"/>
+                  <use href="#tea-petal" transform="rotate(144)"/><use href="#tea-petal" transform="rotate(216)"/>
+                  <use href="#tea-petal" transform="rotate(288)"/>
+                  <circle r="2" fill="#f9bc3d" stroke="none"/>
+                </g>
+                <g class="steam" stroke="#916746" stroke-width="2.9">
+                  <path d="M151 210C156 204 143 198 150 192"/>
+                  <path d="M168 211C171 205 163 202 168 194"/>
+                </g>
+              </g>
+              <g class="paw">
+                <path d="M282 276C284 255 298 247 316 248C341 247 355 259 354 277Q353 293 335 288Q327 297 312 289C296 294 280 288 282 276Z" fill="#fff1cf"/>
+                <path d="M313 289Q309 284 312 278M335 288Q338 282 335 277" stroke-width="3"/>
+              </g>
             </svg>
-            <img class="mat" src="assets/art/table-felt.svg" alt="" width="680" height="198" />
             <div class="speech">
-              <p role="status" aria-live="polite" aria-atomic="true" id="prompt">Tap the two tiles that match!</p>
+              <p role="status" aria-live="polite" aria-atomic="true" id="prompt">Tap the two that match.</p>
               <button type="button" class="continue" hidden>Next →</button>
             </div>
             <div class="first-tiles" role="group" aria-label="Choose tiles" aria-describedby="prompt">
@@ -90,8 +193,8 @@
         </div>
         <div class="intro">
           <p>
-            I made Faan Club to teach my friends Hong Kong mahjong. Try five tiles here, then play a hand with a
-            little help from the coach.
+            I made Faan Club to teach my friends Hong Kong mahjong. The cat on the One Bamboo tile offered to
+            help.
           </p>
           <div class="actions">
             <a class="store" href="https://apps.apple.com/app/id6823832084"
