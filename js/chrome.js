@@ -1,13 +1,14 @@
 // Static pages can live at the domain root or under the GitHub Pages project path.
 const store = 'https://apps.apple.com/app/id6823832084'
 const pages = [
+  ['./#story', 'The story'],
   ['./#app', 'The app'],
   ['play.html', 'Play solo'],
   ['speed.html', 'Speed drill'],
   ['scoring.html', 'Scoring chart'],
   ['calculator.html', 'Calculator'],
 ]
-const logo = `<a class="brand" href="./" aria-label="Faan Club home"><img src="assets/cat-tile.svg" alt="" width="60" height="60">Faan Club<span>.</span></a>`
+const logo = `<a class="brand" href="./" aria-label="Faan Club home"><img src="assets/seal.svg" alt="" width="40" height="40">Faan Club</a>`
 const links = pages
   .map(
     ([path, title]) =>
@@ -21,7 +22,7 @@ class ClubHeader extends HTMLElement {
     <header class="site-head wrap">
       ${logo}
       <nav id="site-nav" aria-label="Main">${links}</nav>
-      <a href="${store}" class="btn download">Get the app <span class="diagonal" aria-hidden="true"></span></a>
+      <a href="${store}" class="download"><img src="assets/app-store.svg" alt="Download on the App Store" width="133" height="45"></a>
       <button class="menu" type="button" aria-controls="site-nav" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
     </header>`
     const menu = this.querySelector('.menu')

@@ -11,7 +11,7 @@ footer {
   margin: auto;
 }
 header {
-  padding: 15px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 header a {
@@ -23,13 +23,14 @@ header a {
 header a::before {
   content: "";
   display: block;
-  width: 54px;
-  height: 54px;
-  margin: 0 -3px 0 -10px;
-  background: center / contain no-repeat url(assets/cat-tile.svg);
+  width: 34px;
+  height: 34px;
+  margin-right: 11px;
+  background: center / contain no-repeat url(assets/seal.svg);
+  transform: rotate(-4deg);
 }
 header a span {
-  color: var(--red);
+  display: none;
 }
 main {
   padding: 42px 0 60px;

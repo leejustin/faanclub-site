@@ -1,6 +1,6 @@
 # Faan Club
 
-Static landing page and browser tools for Faan Club. Serve this directory as-is.
+Justin’s story, a tour of the Faan Club app and browser tools for Hong Kong mahjong. Serve this directory as-is.
 No build, backend, account, analytics service or private app checkout is needed.
 
 ## Local preview
@@ -33,8 +33,9 @@ enable HTTPS and update the absolute `og:image` URLs to use the production host.
 
 ## Artwork
 
-Faan Club supplies the app screenshots, cat tile, app icon and [tile artwork](assets/tiles/ATTRIBUTION.md).
-The website illustrations are original 3D renders. Fonts are served locally.
+Faan Club supplies the app screenshots, app icon and [tile artwork](assets/tiles/ATTRIBUTION.md).
+The [case illustration](assets/art/mahjong-case.svg) uses the same tile faces as the browser tools.
+The tool illustrations are original 3D renders. Fonts are served locally.
 The [Fraunces](assets/fonts/fraunces-OFL.txt), [DM Sans](assets/fonts/dm-sans-OFL.txt)
 and [Ma Shan Zheng](assets/fonts/ma-shan-zheng-OFL.txt) licenses are included.
 Ma Shan Zheng provides the outlines for the red seal.

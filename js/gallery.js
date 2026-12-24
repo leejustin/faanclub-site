@@ -15,7 +15,7 @@ function select(n) {
 }
 
 buttons.forEach((button, i) => (button.onclick = () => select(i)))
-document.querySelector('.enlarge').onclick = preview.onclick = () => {
+document.querySelector('.enlarge').onclick = () => {
   select(index)
   viewer.showModal()
 }

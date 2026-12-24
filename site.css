@@ -220,18 +220,16 @@ club-header {
   word-spacing: 0.025em;
   white-space: nowrap;
 }
-.brand span {
-  color: var(--red);
-}
 .brand img {
-  margin: 0 -4px 0 -13px;
-  width: 63px;
-  filter: drop-shadow(0 1px 1px #33241030);
+  margin-right: 11px;
+  width: 38px;
+  transform: rotate(-4deg);
 }
 nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.65vw, 44px);
+  gap: clamp(16px, 2.1vw, 36px);
+  white-space: nowrap;
 }
 nav a,
 .fine a {
@@ -239,7 +237,7 @@ nav a,
   align-items: center;
   min-height: 44px;
   font-size: 16px;
-  font-weight: 620;
+  font-weight: 550;
   letter-spacing: -0.02em;
 }
 nav a[aria-current] {
@@ -249,12 +247,11 @@ nav a[aria-current] {
   text-decoration-thickness: 2px;
 }
 .download {
-  min-height: 46px;
-  gap: 13px;
-  white-space: nowrap;
-}
-.download .diagonal {
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+  width: 133px;
 }
 .menu {
   display: none;
@@ -296,7 +293,7 @@ nav a[aria-current] {
     color: var(--red);
   }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   :root {
     --gutter: 4vw;
   }
@@ -307,10 +304,10 @@ nav a[aria-current] {
     font-size: 28px;
   }
   .brand img {
-    width: 56px;
+    width: 33px;
   }
 }
-@media (max-width: 905px) {
+@media (max-width: 978px) {
   .site-head,
   club-header {
     min-height: 74px;
@@ -359,9 +356,6 @@ nav a[aria-current] {
   }
   .download {
     margin-left: auto;
-    font-size: 14px;
-    min-height: 41px;
-    padding: 10px 17px;
   }
   .site-foot {
     align-items: start;
@@ -388,17 +382,11 @@ nav a[aria-current] {
     font-size: clamp(21px, 6.35vw, 26px);
   }
   .brand img {
-    width: 50px;
-    margin-left: -10px;
+    width: 28px;
+    margin-right: 7px;
   }
   .download {
-    font-size: 13px;
-    gap: 9px;
-    padding: 10px 12px;
-    min-height: 41px;
-  }
-  .download .diagonal {
-    font-size: 12px;
+    width: 116px;
   }
   .site-foot nav {
     display: grid;
@@ -414,14 +402,14 @@ nav a[aria-current] {
   }
 }
 @media (max-width: 359px) {
-  .download .diagonal {
-    display: none;
+  .download {
+    width: 101px;
   }
   .brand {
     font-size: 21px;
   }
   .brand img {
-    width: 43px;
+    width: 25px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

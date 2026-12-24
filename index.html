@@ -6,21 +6,24 @@
     <title>Faan Club · Learn and play Hong Kong mahjong</title>
     <meta
       name="description"
-      content="Play Hong Kong mahjong solo, practice quick discards and score a hand for free. Get Faan Club for guided games and daily puzzles on iPhone and iPad."
+      content="Why I made Faan Club, a Hong Kong mahjong app for the people I teach. Play a hand, practice your discards or count your faan for free."
     />
     <meta name="apple-itunes-app" content="app-id=6823832084" />
     <meta name="theme-color" content="#fbf6e9" />
-    <meta property="og:title" content="Faan Club · Hong Kong mahjong" />
+    <meta property="og:title" content="A little heavy for a souvenir · Faan Club" />
     <meta
       property="og:description"
-      content="Play a hand, practice your discards or count your faan right in your browser."
+      content="A set of tiles my parents lugged home from Asia, a mahjong club at work, and why I made an app to teach Hong Kong mahjong."
     />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Faan Club’s Hong Kong mahjong table on an iPhone." />
-    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="An illustration of a mahjong case with the Golden Gate Bridge inside the lid."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png" />
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
@@ -28,160 +31,187 @@
     <link rel="stylesheet" href="home.css" />
     <script type="module" src="js/chrome.js"></script>
     <script type="module" src="js/gallery.js"></script>
+    <script type="module" src="js/east.js"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
     <club-header></club-header>
     <main id="main">
-      <section class="hero wrap" aria-labelledby="headline">
-        <div class="hero-copy">
-          <h1 id="headline">
-            Hong Kong<br /><em>mahjong.</em
-            ><img class="seal" src="assets/seal.svg" lang="zh-HK" alt="港式麻雀" width="54" height="54" />
-          </h1>
-          <p>
-            Play solo against three bots. Get a coach’s take on each discard and build speed with quick drills.
-          </p>
-          <div class="actions">
-            <a class="store" href="https://apps.apple.com/app/id6823832084"
-              ><img src="assets/app-store.svg" alt="Download on the App Store" width="166" height="56"
-            /></a>
-            <a class="btn play" href="play.html"
-              ><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17">
-                <path d="M4 3q0-2 2-1l12 7q1.7 1 0 2L6 18q-2 1-2-1Z" fill="currentColor" /></svg
-              >Play a hand</a
-            >
+      <article class="story wrap" id="story" aria-labelledby="headline">
+        <header class="opening">
+          <div class="intro">
+            <p class="byline">Why I made Faan Club <span>by Justin Lee</span></p>
+            <h1 id="headline">A little heavy<br />for a <em>souvenir.</em></h1>
+            <p>
+              My parents aren’t big on saying “I love you” out loud. But they knew I’d been playing mahjong, so
+              they lugged a whole set home from a trip to Asia.
+            </p>
+            <p>If you’ve ever picked up a mahjong set, you know how much love that is.</p>
           </div>
+          <img
+            class="case"
+            src="assets/art/mahjong-case.svg"
+            alt="An illustrated mahjong case with a San Francisco luggage tag and the Golden Gate Bridge inside the lid."
+            width="852"
+            height="700"
+            fetchpriority="high"
+          />
+        </header>
+
+        <div class="letter">
+          <p>
+            I love going over to a friend’s house to play Hong Kong mahjong. You can get a lot of catching up done
+            while you’re waiting for someone to decide what to throw away.
+          </p>
+          <p>
+            I’ve also played with folks in San Francisco’s Chinatown and at the Asian Art Museum. I can sit down
+            across from someone my parents’ age and we’ve got something in common before we even know each other’s
+            names.
+          </p>
+          <p>
+            I got into mahjong to hang out with my friends. I didn’t expect it to bring me closer to my parents,
+            too.
+          </p>
+          <p>
+            I started hosting games at home and at work. Then I started a mahjong club at the office, and all of a
+            sudden I was teaching a lot of people how to play.
+          </p>
+          <p>
+            The hardest part for me to teach is how to count points, or <em>faan</em> (番). It’s also the part
+            that changed how I play.
+          </p>
+          <p>
+            Take these three East tiles. You get one faan if you’re sitting East and one if it’s the East round.
+          </p>
+          <figure class="example" aria-label="Scoring three East tiles">
+            <div class="example-tiles">
+              <img src="assets/tiles/27.svg" alt="East" width="62" height="84" />
+              <img src="assets/tiles/27.svg" alt="East" width="62" height="84" />
+              <img src="assets/tiles/27.svg" alt="East" width="62" height="84" />
+            </div>
+            <div class="example-controls" hidden>
+              <label>Your seat<select id="seat" aria-label="Your seat"></select></label>
+              <label>Round<select id="round" aria-label="Round"></select></label>
+            </div>
+            <output id="points" for="seat round">2 faan</output>
+            <figcaption>Three East tiles when you’re sitting East in the East round.</figcaption>
+          </figure>
+          <p>
+            The funny thing is, we usually talk about this at the <em>end</em> of a hand. It would’ve been nice to
+            know back when you picked up your <em>first</em> East and wondered whether to keep it.
+          </p>
+          <p>
+            When I’m teaching three people at once, I wish I could sit next to each of them for that decision.
+          </p>
+          <p>
+            That’s why I made <a href="#app">Faan Club</a>. You can play a hand on your own, get a little help
+            deciding what to discard and see how the points add up when someone wins.
+          </p>
+          <p>I hope the next time a friend asks, “Want to come over and play?” you’ll say yes.</p>
+          <p class="signoff">Justin</p>
+          <p class="ps">P.S. My parents ordered me a mahjong table, too.</p>
         </div>
-        <div class="stage">
-          <img class="prop bird" src="assets/art/bird.webp" alt="" />
-          <img class="prop dragon" src="assets/art/dragon.webp" alt="" />
-          <img class="prop dots" src="assets/art/dots.webp" alt="" />
-          <img class="prop dice" src="assets/art/dice.webp" alt="" />
-          <i class="glint one"></i><i class="glint two"></i><i class="glint three"></i>
-          <div class="device">
-            <div class="phone">
+      </article>
+
+      <section class="felt" id="app" aria-labelledby="tour-title">
+        <div class="tour wrap">
+          <div class="about">
+            <h2 id="tour-title">Learn Hong Kong mahjong.</h2>
+            <p>
+              Play against three computer players, even offline. Ask the coach about a discard, try the daily hand
+              or invite your friends to a game.
+            </p>
+            <a class="store" href="https://apps.apple.com/app/id6823832084"
+              ><img src="assets/app-store.svg" alt="Download Faan Club on the App Store" width="166" height="56"
+            /></a>
+            <p class="availability">Free for iPhone and iPad, with optional Plus features.</p>
+          </div>
+          <div class="showcase">
+            <button class="enlarge" aria-label="Enlarge screenshot">
               <img
+                id="preview"
                 src="assets/app/table.webp"
-                alt="Faan Club on iPhone, waiting for a Green Dragon or White Dragon at a Hong Kong mahjong table."
                 width="1870"
                 height="861"
-                fetchpriority="high"
+                loading="lazy"
+                alt="A hand in progress at the Faan Club table on iPhone."
               />
-            </div>
-            <img src="assets/art/kitten.webp" class="cat" alt="" />
-          </div>
-        </div>
-      </section>
-      <section class="tools felt" id="tools" aria-labelledby="tools-title">
-        <div class="wrap">
-          <div class="section-intro">
-            <h2 id="tools-title">Play &amp; practice</h2>
-            <span>Free in your browser. No download needed.</span>
-          </div>
-          <div class="tool-grid">
-            <a href="play.html">
-              <img src="assets/art/pair.webp" width="96" height="96" alt="" />
-              <span class="go"><i class="diagonal"></i></span>
-              <h3>Play solo</h3>
-              <p>Take a seat against three bots and play at your own pace.</p>
-            </a>
-            <a href="speed.html">
-              <img src="assets/art/timer.webp" width="96" height="96" alt="" />
-              <span class="go"><i class="diagonal"></i></span>
-              <h3>Speed drill</h3>
-              <p>Pick the best discard in ten quick hands. Beat your time.</p>
-            </a>
-            <a href="scoring.html">
-              <img src="assets/art/book.webp" width="96" height="96" alt="" />
-              <span class="go"><i class="diagonal"></i></span>
-              <h3>Scoring chart</h3>
-              <p>Look up each pattern, its tiles and how many faan it earns.</p>
-            </a>
-            <a href="calculator.html">
-              <img src="assets/art/calculator.webp" width="96" height="96" alt="" />
-              <span class="go"><i class="diagonal"></i></span>
-              <h3>Faan calculator</h3>
-              <p>Build a winning hand and see the score, line by line.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-      <section class="tour wrap" id="app" aria-labelledby="tour-title">
-        <div>
-          <p class="label">Inside Faan Club</p>
-          <h2 id="tour-title">A coach at <br />your table.</h2>
-          <div class="features">
-            <button
-              aria-pressed="true"
-              data-screen="coach"
-              data-alt="A tip on why to discard the White Dragon at this table."
-            >
-              <strong>Know what to discard</strong>
-              <span>Stuck between two tiles? Your coach explains what each move leaves open.</span>
-            </button>
-            <button
-              aria-pressed="false"
-              data-screen="daily"
-              data-alt="The day's puzzle hand with each player's discards visible."
-            >
-              <strong>Try the daily hand</strong>
-              <span>Read the discards, find your winning tiles and compare today’s puzzle with friends.</span>
-            </button>
-            <button
-              aria-pressed="false"
-              data-screen="cafe"
-              data-alt="An evening game with the Cat café tile set on midnight felt."
-            >
-              <strong>Make the table yours</strong>
-              <span
-                >Choose your house rules and tile designs. Play offline with bots or invite your friends.</span
+              <svg
+                width="21"
+                height="21"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
               >
+                <path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12" />
+              </svg>
             </button>
+            <div class="features" role="group" aria-label="App screenshots">
+              <button
+                aria-pressed="true"
+                data-screen="table"
+                data-alt="A hand in progress at the Faan Club table on iPhone."
+              >
+                Table
+              </button>
+              <button
+                aria-pressed="false"
+                data-screen="coach"
+                data-alt="A tip about discarding the White Dragon."
+              >
+                Coach
+              </button>
+              <button
+                aria-pressed="false"
+                data-screen="daily"
+                data-alt="The day’s puzzle with each player’s discards visible."
+              >
+                Daily hand
+              </button>
+              <button aria-pressed="false" data-screen="cafe" data-alt="The Cat café tile set on midnight felt.">
+                Cat café
+              </button>
+            </div>
           </div>
-        </div>
-        <div class="showcase">
-          <div class="phone">
-            <img
-              id="preview"
-              src="assets/app/coach.webp"
-              width="1640"
-              height="755"
-              loading="lazy"
-              alt="A tip on why to discard the White Dragon at this table."
-            />
-          </div>
-          <button class="enlarge" aria-label="Enlarge screenshot">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              aria-hidden="true"
-            >
-              <path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12" /></svg
-            >View screenshot
-          </button>
         </div>
       </section>
       <dialog class="viewer" aria-label="App screenshot">
         <img alt="" />
         <div>
-          <button class="prev" aria-label="Previous screenshot">←</button><button class="close">Close</button
-          ><button class="next" aria-label="Next screenshot">→</button>
+          <button class="prev" aria-label="Previous screenshot">←</button>
+          <button class="close">Close</button>
+          <button class="next" aria-label="Next screenshot">→</button>
         </div>
       </dialog>
-      <section class="get-app wrap">
-        <img src="assets/app/icon.webp" alt="" class="app-icon" width="92" height="92" loading="lazy" />
-        <div>
-          <h2>Take Faan Club with you.</h2>
-          <p>Free on iPhone and iPad, with optional Plus features. No ads or sign-up.</p>
+      <section class="tools wrap" id="tools" aria-labelledby="tools-title">
+        <div class="section-intro">
+          <h2 id="tools-title">Play here, too.</h2>
+          <p>These tools are free to use in your browser.</p>
         </div>
-        <a class="store" href="https://apps.apple.com/app/id6823832084"
-          ><img src="assets/app-store.svg" alt="Download on the App Store" width="166" height="56"
-        /></a>
+        <div class="tool-grid">
+          <a href="play.html">
+            <h3>Play solo</h3>
+            <p>Play a hand against three bots. Ask for a hint if you get stuck.</p>
+            <i class="diagonal"></i>
+          </a>
+          <a href="speed.html">
+            <h3>Speed drill</h3>
+            <p>Practice spotting which tile to discard in ten timed hands.</p>
+            <i class="diagonal"></i>
+          </a>
+          <a href="scoring.html">
+            <h3>Scoring chart</h3>
+            <p>Look up a pattern and see an example with real tiles.</p>
+            <i class="diagonal"></i>
+          </a>
+          <a href="calculator.html">
+            <h3>Faan calculator</h3>
+            <p>Enter your tiles and see where each faan comes from.</p>
+            <i class="diagonal"></i>
+          </a>
+        </div>
       </section>
     </main>
     <club-footer></club-footer>
