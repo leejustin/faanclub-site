@@ -11,6 +11,8 @@ The tests use the built-in Node test runner and have no package dependencies.
 
 ## Tools
 
+- The [homepage](index.html) starts with four untimed, five-tile lessons. The
+  first row is in the HTML. `js/lesson.js` handles choices, hints and replay.
 - [Scoring chart](scoring.html) and [calculator](calculator.html) share the pattern names,
   values and examples in `js/patterns.js`. The calculator links back to specific
   patterns. A link such as `calculator.html?example=half` loads a scored example.
@@ -34,6 +36,9 @@ enable HTTPS and update the absolute `og:image` URLs to use the production host.
 ## Artwork
 
 Faan Club supplies the app screenshots, app icon and [tile artwork](assets/tiles/ATTRIBUTION.md).
+The [cat coach](assets/art/cat-coach.webp) is a website illustration made with OpenAI image generation.
+The lesson uses Faan Club’s Cat café, Puppy park, Garden and Dim sum tile faces.
+The flowers on the Garden tiles represent the dots suit.
 The gallery uses landscape gameplay captures and portrait screenshots of Play, Practice and the hand explainer.
 The tool illustrations are original 3D renders. Fonts are served locally.
 The [Fraunces](assets/fonts/fraunces-OFL.txt), [DM Sans](assets/fonts/dm-sans-OFL.txt)

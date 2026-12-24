@@ -7,6 +7,24 @@ const photo = viewer.querySelector('.photo')
 const zoom = viewer.querySelector('.zoom')
 const caption = viewer.querySelector('.description')
 const slides = [...thumbnails, ...document.querySelectorAll('.capture')]
+const screens = {
+  table: [
+    'Can I play by myself?',
+    'Sit down with three computer players and take your time. You can play offline, or start a table online and invite friends.',
+  ],
+  coach: [
+    'Which tile should I let go?',
+    'Tap Coach during a hand. You’ll see a suggestion, the reason behind it, and what else you could try.',
+  ],
+  daily: [
+    'Got a minute?',
+    'Each day there’s a fresh hand to try. See what the other players have thrown, then pick one tile to let go.',
+  ],
+  cafe: [
+    'Are those little cats?',
+    'Yes! In the Cat café set, cats take the place of dots and fish stand in for bamboo. The rules stay the same.',
+  ],
+}
 let selected = 0
 let current = 0
 
@@ -15,6 +33,9 @@ function select(index) {
   const button = thumbnails[selected]
   preview.src = button.querySelector('img').getAttribute('src')
   preview.alt = button.dataset.alt
+  const [title, copy] = screens[button.dataset.screen]
+  document.querySelector('#screen-title').textContent = title
+  document.querySelector('#screen-copy').textContent = copy
   enlarge.setAttribute('aria-label', 'Enlarge screenshot. ' + preview.alt)
   thumbnails.forEach((item, i) => item.setAttribute('aria-pressed', i === selected))
 }
@@ -56,7 +77,7 @@ function openViewer(index) {
 thumbnails.forEach((button, i) => {
   button.onclick = () => select(i)
 })
-select(0)
+select(thumbnails.findIndex((button) => button.getAttribute('aria-pressed') === 'true'))
 enlarge.onclick = () => openViewer(selected)
 slides.forEach((button, i) => {
   if (button.classList.contains('capture')) button.onclick = () => openViewer(i)

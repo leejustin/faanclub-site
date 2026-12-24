@@ -13,13 +13,16 @@
     <meta property="og:title" content="Faan Club · Want to play mahjong?" />
     <meta
       property="og:description"
-      content="I made Faan Club to teach my friends Hong Kong mahjong. See the app, try a hand and read how it all started."
+      content="Can you spot the matching cats? Learn a little Hong Kong mahjong, try a hand, and see why I made Faan Club."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A game of Hong Kong mahjong in Faan Club on iPhone." />
+    <meta
+      property="og:image:alt"
+      content="A waving cat coach invites you to find a pair among five Faan Club tiles."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png" />
@@ -27,6 +30,7 @@
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="home.css" />
     <script type="module" src="js/chrome.js"></script>
+    <script type="module" src="js/lesson.js"></script>
     <script type="module" src="js/gallery.js"></script>
     <script type="module" src="js/east.js"></script>
   </head>
@@ -34,67 +38,127 @@
     <a href="#main" class="skip">Skip to content</a>
     <club-header></club-header>
     <main id="main">
-      <section class="hero wrap" id="app" aria-labelledby="headline">
+      <section class="hero wrap" aria-labelledby="headline">
+        <h1 id="headline">Want to play<br /><em>mahjong?</em></h1>
+        <div class="lesson" aria-label="Learn your first mahjong tiles" role="group">
+          <div class="scene">
+            <img
+              class="teacher"
+              src="assets/art/cat-coach.webp"
+              alt="A smiling ginger cat in a green jacket waves hello."
+              width="984"
+              height="900"
+              fetchpriority="high"
+            />
+            <img class="cheer" src="assets/art/cheer.svg" alt="" width="680" height="500" />
+            <svg
+              class="pointer"
+              aria-hidden="true"
+              viewBox="0 0 680 500"
+              fill="none"
+              stroke="#396956"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M160 229Q167 264 204 274" stroke-dasharray="9 11" />
+              <path d="M185 284L205 274L194 254" />
+            </svg>
+            <img class="mat" src="assets/art/table-felt.svg" alt="" width="680" height="198" />
+            <div class="speech">
+              <p role="status" aria-live="polite" aria-atomic="true" id="prompt">Tap the two tiles that match!</p>
+              <button type="button" class="continue" hidden>Next →</button>
+            </div>
+            <div class="first-tiles" role="group" aria-label="Choose tiles" aria-describedby="prompt">
+              <button type="button" aria-pressed="false">
+                <img alt="Three cat faces" src="assets/lesson/cats-2.svg" />
+              </button>
+              <button type="button" aria-pressed="false">
+                <img alt="Sitting ginger cat" src="assets/lesson/cats-9.svg" />
+              </button>
+              <button type="button" aria-pressed="false">
+                <img alt="Red dragon" src="assets/tiles/31.svg" />
+              </button>
+              <button type="button" aria-pressed="false">
+                <img alt="Two fish" src="assets/lesson/cats-10.svg" />
+              </button>
+              <button type="button" aria-pressed="false">
+                <img alt="Sitting ginger cat" src="assets/lesson/cats-9.svg" />
+              </button>
+            </div>
+          </div>
+        </div>
         <div class="intro">
-          <h1 id="headline">Want to play<br /><em>mahjong?</em></h1>
           <p>
-            I made Faan Club to teach my friends Hong Kong mahjong. Play a hand on your own, ask the coach what to
-            discard, or start a table with friends online.
+            I made Faan Club to teach my friends Hong Kong mahjong. Try five tiles here, then play a hand with a
+            little help from the coach.
           </p>
           <div class="actions">
             <a class="store" href="https://apps.apple.com/app/id6823832084"
               ><img src="assets/app-store.svg" alt="Download Faan Club on the App Store" width="166" height="56"
             /></a>
-            <a class="try" href="play.html">Play in browser <i class="diagonal" aria-hidden="true"></i></a>
+            <a class="try" href="play.html">Play a hand here <i class="diagonal" aria-hidden="true"></i></a>
           </div>
           <p class="availability">Free for iPhone and iPad, with optional Plus features.</p>
         </div>
-        <div class="showcase">
-          <button class="enlarge device" type="button" aria-label="Enlarge screenshot" aria-haspopup="dialog">
-            <img
-              id="preview"
-              src="assets/app/table.webp"
-              alt="A hand in progress at the Faan Club table on iPhone."
-              width="1870"
-              height="861"
-              fetchpriority="high"
-            />
-          </button>
-          <div class="features" role="group" aria-label="App screenshots">
-            <button
-              type="button"
-              aria-pressed="true"
-              data-screen="table"
-              data-alt="A hand in progress at the Faan Club table on iPhone."
-            >
-              <img src="assets/app/table.webp" width="1640" height="755" alt="" />Table
+      </section>
+      <section id="app" class="app-tour" aria-labelledby="screen-title">
+        <div class="inside wrap">
+          <div class="showcase">
+            <button class="enlarge device" type="button" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+              <img
+                id="preview"
+                src="assets/app/coach.webp"
+                alt="A coach tip about discarding the White Dragon."
+                width="1640"
+                height="755"
+                loading="lazy"
+              />
             </button>
-            <button
-              type="button"
-              aria-pressed="false"
-              data-screen="coach"
-              data-focus="0.72"
-              data-alt="A coach tip about discarding the White Dragon."
-            >
-              <img src="assets/app/coach.webp" width="1640" height="755" alt="" />Coach
-            </button>
-            <button
-              type="button"
-              aria-pressed="false"
-              data-screen="daily"
-              data-focus="0.8"
-              data-alt="A daily discard puzzle with a three-faan minimum."
-            >
-              <img src="assets/app/daily.webp" width="1640" height="755" alt="" />Daily hand
-            </button>
-            <button
-              type="button"
-              aria-pressed="false"
-              data-screen="cafe"
-              data-alt="A game with Cat café tiles on midnight felt."
-            >
-              <img src="assets/app/cafe.webp" width="1640" height="755" alt="" />Cat café
-            </button>
+            <div class="features" role="group" aria-label="App screenshots">
+              <button
+                type="button"
+                aria-pressed="false"
+                data-screen="table"
+                data-alt="A hand in progress at the Faan Club table on iPhone."
+              >
+                <img src="assets/app/table.webp" width="1870" height="861" alt="" />Table
+              </button>
+              <button
+                type="button"
+                aria-pressed="true"
+                data-screen="coach"
+                data-focus="0.72"
+                data-alt="A coach tip about discarding the White Dragon."
+              >
+                <img src="assets/app/coach.webp" width="1640" height="755" alt="" />Coach
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                data-screen="daily"
+                data-focus="0.8"
+                data-alt="A daily discard puzzle with a three-faan minimum."
+              >
+                <img src="assets/app/daily.webp" width="1640" height="755" alt="" />Daily hand
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                data-screen="cafe"
+                data-alt="A game with Cat café tiles on midnight felt."
+              >
+                <img src="assets/app/cafe.webp" width="1640" height="755" alt="" />Cat café
+              </button>
+            </div>
+          </div>
+
+          <div class="inside-copy" aria-live="polite" aria-atomic="true">
+            <p class="byline">Inside Faan Club</p>
+            <h2 id="screen-title">Which tile should I let go?</h2>
+            <p id="screen-copy">
+              Tap Coach during a hand. You’ll see a suggestion, the reason behind it, and what else you could try.
+            </p>
           </div>
         </div>
       </section>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="198" viewBox="0 0 680 198" fill="none">
+  <defs>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#142f29"/>
+      <stop offset="1" stop-color="#194b3f"/>
+    </linearGradient>
+    <radialGradient id="felt" cx=".5" cy=".2" r=".85">
+      <stop stop-color="#469376"/>
+      <stop offset="1" stop-color="#1c6956"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence baseFrequency=".62" type="fractalNoise" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <path id="top" d="M4 101C4 46 152 4 335 4C521 4 676 43 676 101C676 154 518 184 336 184C155 184 4 151 4 101Z"/>
+    <clipPath id="trim"><use href="#top"/></clipPath>
+  </defs>
+  <path fill="url(#edge)" d="M4 101Q4 96 9 87L672 87L676 98V112C675 161 529 195 338 195C156 195 4 162 4 114Z"/>
+  <use href="#top" fill="url(#felt)" stroke="#1b4c40" stroke-width="3"/>
+  <path stroke="#dfc474" stroke-width="2" d="M16 101C17 53 159 12 335 12C512 12 665 50 664 101C663 147 512 176 336 176C162 176 16 147 16 101Z"/>
+  <path opacity=".5" stroke="#f8daa2" d="M23 102C24 55 164 17 335 17C509 17 657 52 657 101C657 144 504 172 336 172C164 172 23 144 23 102Z"/>
+  <g clip-path="url(#trim)">
+    <ellipse cx="340" cy="104" rx="277" ry="45" fill="#084637" opacity=".42"/>
+    <path fill="#fff" filter="url(#grain)" opacity=".36" d="M0 0H680V198H0Z"/>
+  </g>
+</svg>
