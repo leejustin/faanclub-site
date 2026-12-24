@@ -223,7 +223,7 @@ club-header {
 .brand img {
   margin-right: 11px;
   width: 38px;
-  transform: rotate(-4deg);
+  border-radius: 22%;
 }
 nav {
   display: flex;

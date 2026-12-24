@@ -1,14 +1,14 @@
 // Static pages can live at the domain root or under the GitHub Pages project path.
 const store = 'https://apps.apple.com/app/id6823832084'
 const pages = [
-  ['./#story', 'The story'],
   ['./#app', 'The app'],
+  ['./#story', 'The story'],
   ['play.html', 'Play solo'],
   ['speed.html', 'Speed drill'],
   ['scoring.html', 'Scoring chart'],
   ['calculator.html', 'Calculator'],
 ]
-const logo = `<a class="brand" href="./" aria-label="Faan Club home"><img src="assets/seal.svg" alt="" width="40" height="40">Faan Club</a>`
+const logo = `<a class="brand" href="./" aria-label="Faan Club home"><img src="assets/app/apple-touch-icon.png" alt="" width="40" height="40">Faan Club</a>`
 const links = pages
   .map(
     ([path, title]) =>

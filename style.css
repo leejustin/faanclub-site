@@ -26,8 +26,8 @@ header a::before {
   width: 34px;
   height: 34px;
   margin-right: 11px;
-  background: center / contain no-repeat url(assets/seal.svg);
-  transform: rotate(-4deg);
+  background: center / contain no-repeat url(assets/app/apple-touch-icon.png);
+  border-radius: 22%;
 }
 header a span {
   display: none;
