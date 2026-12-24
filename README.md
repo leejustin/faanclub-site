@@ -1,0 +1,41 @@
+# Faan Club
+
+Static landing page and browser tools for Faan Club. Serve this directory as-is.
+No build, backend, account, analytics service or private app checkout is needed.
+
+## Local preview
+
+Run `npm run dev` with Python 3 installed and open [the site](http://127.0.0.1:4174/).
+The JavaScript modules need HTTP. Run `npm test` with Node 22 or later.
+The tests use the built-in Node test runner and have no package dependencies.
+
+## Tools
+
+- [Scoring chart](scoring.html) and [calculator](calculator.html) share the pattern names,
+  values and examples in `js/patterns.js`. The calculator links back to specific
+  patterns. A link such as `calculator.html?example=half` loads a scored example.
+- `js/score.js` finds the highest-scoring legal layout under Faan Club house rules.
+  No flowers counts toward the minimum. Drawn flower bonuses count toward the
+  minimum only when enabled. Ordinary hands cap at 10 faan and limit hands replace
+  all other lines.
+- [Play solo](play.html) deals a single East-round practice hand against three
+  computer seats. The practice table uses a zero-faan minimum with seven pairs off.
+- [Speed drill](speed.html) generates hands with exactly one discard that leaves a
+  winning draw. The browser stores only the best accuracy and mean correct time
+  per clock setting in local storage. Games and calculator hands stay in memory.
+
+## Hosting
+
+GitHub Pages serves the root of `main`. Keep `.nojekyll`, `support.html` and
+`privacy.html` in place. Relative links support the project URL and a custom domain.
+Once faanclub.app is registered, configure its DNS and custom domain in Pages,
+enable HTTPS and update the absolute `og:image` URLs to use the production host.
+
+## Artwork
+
+Faan Club supplies the app screenshots, cat tile, app icon and [tile artwork](assets/tiles/ATTRIBUTION.md).
+The website illustrations are original 3D renders. Fonts are served locally.
+The [Fraunces](assets/fonts/fraunces-OFL.txt), [DM Sans](assets/fonts/dm-sans-OFL.txt)
+and [Ma Shan Zheng](assets/fonts/ma-shan-zheng-OFL.txt) licenses are included.
+Ma Shan Zheng provides the outlines for the red seal.
+The [App Store badge](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83) is from Apple.

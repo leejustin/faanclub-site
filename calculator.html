@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hong Kong mahjong faan calculator · Faan Club</title>
+    <meta
+      name="description"
+      content="Use real mahjong tiles to score a hand. Set your winds, declared sets, flowers and winning draw, then check the three-faan minimum."
+    />
+    <meta name="apple-itunes-app" content="app-id=6823832084" />
+    <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="tools.css" />
+    <script type="module" src="js/chrome.js"></script>
+    <script type="module" src="js/calculator.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <club-header></club-header>
+    <main class="wrap tool" id="main">
+      <header class="tool-title">
+        <div>
+          <h1>Faan calculator</h1>
+          <p>Add your tiles, including the winning tile. Tap a tile in your hand to take it out.</p>
+        </div>
+        <img src="assets/art/calculator.webp" width="112" height="112" alt="" />
+      </header>
+      <noscript>Turn on JavaScript to score a hand.</noscript>
+      <div class="calc-layout">
+        <section aria-label="Hand builder">
+          <div class="rack felt">
+            <div class="bar">
+              <h2>Your hand <small id="used"></small></h2>
+              <button id="example">Try an example</button>
+              <button id="undo">Undo</button><button id="clear">Clear</button>
+            </div>
+            <div class="hand-grid" id="hand"></div>
+            <div class="exposed" id="melds"></div>
+            <a href="#score" id="summary" class="mobile-score" aria-live="polite"></a>
+          </div>
+          <div class="modes" aria-label="How to add tiles" role="group">
+            <button data-mode="tile" aria-pressed="true">Tile</button>
+            <button data-mode="chow">Chow</button>
+            <button data-mode="pung">Pung</button>
+            <button data-mode="kong">Kong</button>
+            <button data-mode="concealed">Concealed kong</button>
+          </div>
+          <p id="mode-help"></p>
+          <div id="picker"></div>
+          <div class="flower-picker">
+            <h3>Flowers &amp; seasons</h3>
+            <p>Pick each bonus tile you drew. Leave these blank for no flowers.</p>
+            <div id="flowers"></div>
+          </div>
+        </section>
+        <aside>
+          <section class="panel" id="score" aria-live="polite"></section>
+          <form id="rules" class="panel">
+            <h2>Table rules</h2>
+            <div class="halves">
+              <label>Seat wind<select name="seat"></select></label>
+              <label>Round wind<select name="round"></select></label>
+            </div>
+            <label
+              >Win on<select name="win">
+                <option value="discard">Another player’s discard</option>
+                <option value="draw">Self-draw</option>
+                <option value="replacement">Kong replacement</option>
+                <option value="rob">Robbing a kong</option>
+              </select></label
+            >
+            <label class="check"><input type="checkbox" name="last" />Last live tile or its discard</label>
+            <label
+              >Minimum to win<select name="minimum">
+                <option value="0">Any complete hand</option>
+                <option value="3">3 faan</option>
+              </select></label
+            >
+            <label class="check"
+              ><input type="checkbox" name="countFlowers" />Count drawn flowers and seasons toward the
+              minimum</label
+            >
+            <label class="check"><input type="checkbox" name="sevenPairs" />Allow seven distinct pairs</label>
+          </form>
+          <p class="house-note">
+            Faan Club rules cap the score at 10. No flowers counts toward the minimum.
+            <a href="scoring.html">See scoring chart</a>
+          </p>
+        </aside>
+      </div>
+    </main>
+    <club-footer></club-footer>
+  </body>
+</html>

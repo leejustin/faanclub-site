@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Play Hong Kong mahjong solo · Faan Club</title>
+    <meta
+      name="description"
+      content="Play a free hand of Hong Kong mahjong against three computer players. Get discard hints, practice calling sets and see how each win earns faan."
+    />
+    <meta name="apple-itunes-app" content="app-id=6823832084" />
+    <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="tools.css" />
+    <link rel="stylesheet" href="play.css" />
+    <script type="module" src="js/chrome.js"></script>
+    <script type="module" src="js/table.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <club-header></club-header>
+    <main class="wrap tool solo" id="main">
+      <header class="tool-title">
+        <div>
+          <h1>Play solo</h1>
+          <p>Play a hand against three bots. Any complete hand wins.</p>
+        </div>
+        <img src="assets/art/pair.webp" width="112" height="112" alt="" />
+      </header>
+      <noscript>Turn on JavaScript to play a hand.</noscript>
+      <section class="table felt" id="table" aria-label="Mahjong table">
+        <div class="bar">
+          <span>East round <b>·</b> <span id="left"></span> left</span>
+          <button id="help">How to play</button>
+          <button id="new">New hand</button>
+        </div>
+        <div id="opponents"></div>
+        <div id="move">
+          <div class="notice" aria-live="polite" aria-atomic="true" id="notice"></div>
+          <div class="controls" id="controls"></div>
+        </div>
+        <div id="me">
+          <div class="your-seat">
+            <strong>You · East</strong>
+            <div id="mine" class="open-sets"></div>
+          </div>
+          <div id="rack" class="hand-grid" role="group" aria-label="Your tiles"></div>
+          <div class="river" id="river" role="group" aria-label="Your discards"></div>
+        </div>
+        <div id="outcome" hidden></div>
+      </section>
+      <div class="solo-foot">
+        <span>Practice table · 0 faan minimum</span>
+        <a class="text-btn" href="scoring.html">Scoring chart</a>
+        <a class="text-btn" href="speed.html">Speed drill</a>
+      </div>
+      <dialog id="instructions" class="panel">
+        <h2>How to play</h2>
+        <p>
+          You’re East, so you go first. Build four sets and a pair. A set can be three numbers in a row in one
+          suit (chow), three identical tiles (pung) or four identical tiles (kong).
+        </p>
+        <p>
+          Choose a tile and tap it again to discard. Try <strong>Hint</strong> to see one way forward. The table
+          draws your next tile and replaces flowers automatically.
+        </p>
+        <p>
+          When someone discards a tile you can use, take it to complete a set or pass. You can only chow from the
+          player on your left. A win takes priority, then pung or kong, then chow.
+        </p>
+        <p>
+          Choose <strong>Mahjong</strong> to win with a complete hand. This table also accepts thirteen orphans.
+          Seven pairs is off.
+        </p>
+        <button class="btn" id="understood">Back to the table</button>
+      </dialog>
+      <dialog id="restart" class="panel">
+        <h2>Deal a new hand?</h2>
+        <p>This will end your current hand.</p>
+        <div>
+          <button class="btn secondary" id="cancel">Keep playing</button
+          ><button class="btn" id="deal">Deal again</button>
+        </div>
+      </dialog>
+    </main>
+    <club-footer></club-footer>
+  </body>
+</html>

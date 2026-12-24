@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hong Kong mahjong scoring chart · Faan Club</title>
+    <meta
+      name="description"
+      content="Check the faan value of Hong Kong mahjong hands, dragon and wind sets, flower bonuses and limit hands with illustrated examples."
+    />
+    <meta name="apple-itunes-app" content="app-id=6823832084" />
+    <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
+    <link rel="icon" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="tools.css" />
+    <script type="module" src="js/chrome.js"></script>
+    <script type="module" src="js/chart.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <club-header></club-header>
+    <main class="wrap tool" id="main">
+      <header class="tool-title">
+        <div>
+          <h1>Scoring chart</h1>
+          <p>
+            Each pattern earns points called faan. Select an example to see the full score in the
+            <a href="calculator.html">calculator</a>.
+          </p>
+        </div>
+        <img src="assets/art/book.webp" width="112" height="112" alt="" />
+      </header>
+      <details class="notes">
+        <summary>How Faan Club counts faan</summary>
+        <div>
+          <p>
+            Most winning hands have four sets and a pair. A chow is three consecutive numbers of one suit. A pung
+            is three matching tiles, and a kong is four.
+          </p>
+          <p>
+            Add up the patterns, up to 10 faan. A limit hand scores 10 on its own. Each example below shows a
+            complete hand, but its row only lists the named pattern’s value.
+          </p>
+          <p>
+            At a beginner table any complete hand can win. At a three-faan table, no flowers counts toward the
+            minimum. Drawn flowers and seasons add to the total but only count toward the minimum if you turn that
+            rule on.
+          </p>
+          <p>
+            These are Faan Club’s Hong Kong house rules. Check with your table about variations such as seven
+            pairs.
+          </p>
+        </div>
+      </details>
+      <div class="filters">
+        <input id="search" type="search" aria-label="Search patterns" placeholder="Find a pattern, e.g. flush" />
+        <select id="category" aria-label="Filter patterns">
+          <option value="">All patterns</option>
+        </select>
+        <button class="text-btn" id="print">Print chart</button>
+      </div>
+      <p class="sr" role="status" id="count"></p>
+      <div id="chart"></div>
+      <p id="no-matches" hidden>No matching patterns. <button class="text-btn" id="reset">Show all</button></p>
+      <noscript>Turn on JavaScript to see the interactive scoring chart.</noscript>
+    </main>
+    <club-footer></club-footer>
+  </body>
+</html>
