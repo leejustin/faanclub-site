@@ -28,11 +28,11 @@
     <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png" />
     <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="site.css?v=2" />
-    <link rel="stylesheet" href="home.css?v=2" />
+    <link rel="stylesheet" href="home.css?v=3" />
     <link rel="stylesheet" href="lesson.css" />
     <script type="module" src="js/chrome.js?v=2"></script>
     <script type="module" src="js/lesson.js"></script>
-    <script type="module" src="js/gallery.js?v=2"></script>
+    <script type="module" src="js/gallery.js?v=3"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -255,111 +255,114 @@
             </div>
           </div>
 
-          <div class="inside-copy" aria-live="polite" aria-atomic="true">
-            <p class="byline">Inside Faan Club</p>
-            <h2 id="screen-title">Which tile should I let go?</h2>
-            <p id="screen-copy">
-              Tap Coach during a hand. You’ll see a suggestion, the reason behind it, and what else you could try.
-            </p>
+          <div class="inside-copy">
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="screen-title">Which tile should I discard?</h2>
+              <p id="screen-copy">
+                Tap Coach for a second opinion. If you had a different tile in mind, you can compare the two.
+              </p>
+            </div>
+            <button class="all-screens" type="button" aria-haspopup="dialog">See all app screenshots</button>
           </div>
         </div>
       </section>
       <article class="story wrap" id="story" aria-labelledby="story-title">
         <div class="letter">
-          <header>
-            <p class="byline">A note from Justin Lee</p>
-            <h2 id="story-title">A little heavy for a <em>souvenir.</em></h2>
-          </header>
+          <h2 id="story-title">A little heavy for a <em>souvenir.</em></h2>
           <p>
             My parents don’t say much about how they feel. They just do things for you. When they heard I’d been
             playing mahjong, they lugged a whole set home from a trip to Asia.
           </p>
           <p>If you’ve ever picked up a mahjong set, you know how much love that is.</p>
           <p>
-            I started playing at friends’ houses. It was a good excuse to get together and catch up. I didn’t
-            expect mahjong to bring me closer to my parents.
+            At first, mahjong was an excuse to go over to a friend’s house and catch up. I didn’t expect it to
+            bring me closer to my parents.
           </p>
           <p>
-            These days I play with people of all ages at local events, like the ones in San Francisco’s Chinatown
-            and at the Asian Art Museum.
+            I play with people of all ages at events around San Francisco, like the ones in Chinatown and at the
+            Asian Art Museum.
           </p>
           <p>
-            I started hosting games at home and at work. The games at work grew into a mahjong club, and I found
-            myself teaching a lot of people how to play.
+            I started hosting games at home, then got a few going at work. Those turned into a mahjong club, and I
+            ended up teaching a lot of people to play.
           </p>
           <p>
-            Counting points, or <em>faan</em>, was the hardest part to teach. I’d struggled with it myself. Once I
-            got the hang of it, I finally understood why I’d keep one tile over another.
+            I had the hardest time explaining how to count points, or <em>faan</em>. It took me a while to learn,
+            too. But once I could look at a hand and see how it would score, I had a much better idea of which
+            tiles to keep.
           </p>
           <p>
-            I kept thinking about the moment a friend leans over and asks, “Would you keep this one?” I built the
-            coach in Faan Club so they could ask that even when they were practicing on their own.
+            I built the coach in Faan Club so my friends could still ask, “Would you keep this one?” even when I
+            wasn’t sitting next to them.
           </p>
           <p class="signoff">Justin</p>
           <p class="ps">P.S. My parents ordered me a mahjong table, too.</p>
         </div>
       </article>
 
-      <section class="felt" aria-labelledby="tour-title">
+      <section class="felt" id="speed-round" aria-labelledby="tour-title">
         <div class="tour wrap">
           <div class="about">
-            <h2 id="tour-title">Between games.</h2>
+            <h2 id="tour-title">“Sorry, <em>one sec.</em>”</h2>
+            <p class="aunties">
+              The aunties haven’t said a word and I’m already worried I’m holding up the table.
+            </p>
             <p>
-              In the app, you can play a hand on your own or try a speed round to get quicker at choosing which
-              tile to discard. The hand explainer shows how the points add up.
+              In the app, try <strong>Speed round</strong>. Pick a tile to discard from each of ten hands and see
+              how fast you are. Start with eight seconds a hand, then try five or three.
             </p>
             <a class="store" href="https://apps.apple.com/app/id6823832084"
               ><img src="assets/app-store.svg" alt="Download Faan Club on the App Store" width="166" height="56"
             /></a>
           </div>
-          <div class="portraits" role="group" aria-label="More screenshots from Faan Club">
+          <div class="practice-shot">
+            <div class="pointer" aria-hidden="true">
+              <span>Under Practice</span>
+              <svg viewBox="0 0 180 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+                <path pathLength="1" d="M26 7C30 49 75 82 166 69" />
+                <path pathLength="1" d="M147 57Q163 64 171 68Q160 74 152 82" />
+              </svg>
+            </div>
             <button
               class="capture portrait device"
               type="button"
-              aria-label="Enlarge Play screenshot"
+              aria-label="Enlarge the Practice screen to see where to find Speed round"
               aria-haspopup="dialog"
+              data-focus="0.38"
             >
-              <img
-                src="assets/app/home.webp"
-                alt="Start a game, invite friends or open the daily hand."
-                width="854"
-                height="1856"
-                loading="lazy"
-              />
-            </button>
-            <button
-              class="capture portrait device"
-              type="button"
-              aria-label="Enlarge Practice screenshot"
-              aria-haspopup="dialog"
-            >
-              <img
-                src="assets/app/practice.webp"
-                alt="Choose from practice drills including Which discard? and Speed round."
-                width="854"
-                height="1856"
-                loading="lazy"
-              />
-            </button>
-            <button
-              class="capture portrait device"
-              type="button"
-              aria-label="Enlarge Hand explainer screenshot"
-              aria-haspopup="dialog"
-            >
-              <img
-                src="assets/app/explainer.webp"
-                alt="A five-faan hand broken down into Red dragon, Half flush and No flowers."
-                width="854"
-                height="1856"
-                loading="lazy"
-              />
+              <span class="practice-screen">
+                <img
+                  src="assets/app/practice.webp"
+                  alt="Open Practice in Faan Club. Speed round is the fourth option under Today’s practice."
+                  width="854"
+                  height="1856"
+                  loading="lazy"
+                />
+                <svg class="pencil" aria-hidden="true" viewBox="0 0 313 680" fill="none" stroke-linecap="round">
+                  <path
+                    pathLength="1"
+                    d="M197 389C134 382 24 388 22 407C19 433 178 434 231 421C291 406 232 387 148 387"
+                  />
+                </svg>
+              </span>
             </button>
           </div>
         </div>
       </section>
       <dialog class="viewer" aria-label="App screenshot">
         <div class="photo"><img alt="" /></div>
+        <div class="gallery-only" hidden>
+          <img
+            src="assets/app/home.webp"
+            loading="lazy"
+            alt="Start a game, invite friends or open the daily hand."
+          />
+          <img
+            src="assets/app/explainer.webp"
+            loading="lazy"
+            alt="A five-faan hand broken down into Red dragon, Half flush and No flowers."
+          />
+        </div>
         <p class="description" aria-live="polite"></p>
         <div class="controls">
           <button class="prev" aria-label="Previous screenshot">←</button>

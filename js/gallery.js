@@ -2,27 +2,26 @@ const thumbnails = [...document.querySelectorAll('.features button')]
 const preview = document.querySelector('#preview')
 const enlarge = document.querySelector('.enlarge')
 const viewer = document.querySelector('.viewer')
-const full = viewer.querySelector('img')
+const full = viewer.querySelector('.photo img')
 const photo = viewer.querySelector('.photo')
 const zoom = viewer.querySelector('.zoom')
 const caption = viewer.querySelector('.description')
-const slides = [...thumbnails, ...document.querySelectorAll('.capture')]
+const slides = [...thumbnails, ...document.querySelectorAll('.capture, .gallery-only img')]
+const screenTitle = document.querySelector('#screen-title')
+const screenCopy = document.querySelector('#screen-copy')
 const screens = {
   table: [
-    'Can I play by myself?',
-    'Yes. Start a game in the app and three computer players will join you. You can take your time on each turn.',
+    'A game for one',
+    'Lin, Fong and Uncle Chan take the other three seats. They’re computer players, so take as long as you like.',
   ],
-  coach: [
-    'Which tile should I let go?',
-    'Tap Coach during a hand. You’ll see a suggestion, the reason behind it, and what else you could try.',
-  ],
+  coach: [screenTitle.textContent, screenCopy.textContent.trim()],
   daily: [
-    'Got a minute?',
-    'Each day there’s a fresh hand to try. See what the other players have thrown, then pick one tile to let go.',
+    'The daily hand',
+    'You need three faan to win this one. Pick a discard, then see what the coach would do.',
   ],
   cafe: [
-    'Are those little cats?',
-    'Yes! In the Cat café set, cats take the place of dots and fish stand in for bamboo. The rules stay the same.',
+    'Cat café',
+    'Count the cats for dots and the fish for bamboo. The ginger cat from the top of the page is One Bamboo.',
   ],
 }
 let selected = 0
@@ -34,8 +33,8 @@ function select(index) {
   preview.src = button.querySelector('img').getAttribute('src')
   preview.alt = button.dataset.alt
   const [title, copy] = screens[button.dataset.screen]
-  document.querySelector('#screen-title').textContent = title
-  document.querySelector('#screen-copy').textContent = copy
+  screenTitle.textContent = title
+  screenCopy.textContent = copy
   enlarge.setAttribute('aria-label', 'Enlarge screenshot. ' + preview.alt)
   thumbnails.forEach((item, i) => item.setAttribute('aria-pressed', i === selected))
 }
@@ -43,11 +42,11 @@ function select(index) {
 function display(index) {
   current = (index + slides.length) % slides.length
   const slide = slides[current]
-  const img = slide.querySelector('img')
+  const img = slide.querySelector('img') || slide
   resetZoom()
   full.src = img.getAttribute('src')
   full.alt = slide.dataset.alt || img.alt
-  caption.textContent = full.alt
+  caption.textContent = `${current + 1} of ${slides.length} · ${full.alt}`
 }
 
 function resetZoom() {
@@ -79,6 +78,7 @@ thumbnails.forEach((button, i) => {
 })
 select(thumbnails.findIndex((button) => button.getAttribute('aria-pressed') === 'true'))
 enlarge.onclick = () => openViewer(selected)
+document.querySelector('.all-screens').onclick = () => openViewer(0)
 slides.forEach((button, i) => {
   if (button.classList.contains('capture')) button.onclick = () => openViewer(i)
 })
@@ -119,3 +119,18 @@ function onSwipe(surface, move) {
 }
 onSwipe(enlarge, (delta) => select(selected + delta))
 onSwipe(full, (delta) => display(current + delta))
+
+// Draw the arrow and circle once, when the Speed round row comes into view.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const practice = document.querySelector('.practice-shot')
+  practice.classList.add('unmarked')
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return
+      practice.classList.remove('unmarked')
+      observer.disconnect()
+    },
+    { threshold: 0.85 },
+  )
+  observer.observe(practice.querySelector('.pointer'))
+}
