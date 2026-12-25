@@ -10,7 +10,7 @@ const slides = [...thumbnails, ...document.querySelectorAll('.capture')]
 const screens = {
   table: [
     'Can I play by myself?',
-    'Sit down with three computer players and take your time. You can play offline, or start a table online and invite friends.',
+    'Yes. Start a game in the app and three computer players will join you. You can take your time on each turn.',
   ],
   coach: [
     'Which tile should I let go?',

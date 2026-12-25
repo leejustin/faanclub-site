@@ -3,7 +3,7 @@ import { cap, patterns, chow, pung, pair, orphans, nameOf } from './patterns.js'
 export const sorted = (tiles) => [...tiles].sort((a, b) => a - b)
 export const count = (tiles, n) => tiles.filter((tile) => tile === n).length
 export const allTiles = ({ tiles, melds = [] }) => [...tiles, ...melds.flatMap((group) => group.tiles)]
-export const isChow = ([a, b, c]) => a < 27 && a % 9 < 7 && b === a + 1 && c === a + 2
+const isChow = ([a, b, c]) => a < 27 && a % 9 < 7 && b === a + 1 && c === a + 2
 
 // Branch at the smallest ungrouped tile. It can start a run, a triplet
 // or the one pair. Trying all three matters for ambiguous flushes.
@@ -23,13 +23,8 @@ function* layouts(remaining, sets = [], eyes) {
   }
 }
 
-export function isOrphans(tiles) {
+function isOrphans(tiles) {
   return tiles.length === 14 && tiles.every((n) => orphans.includes(n)) && new Set(tiles).size === 13
-}
-
-// Fast shape check for the zero-faan solo table and the speed drill.
-export function complete(tiles) {
-  return tiles.length % 3 === 2 && (isOrphans(tiles) || !layouts(sorted(tiles)).next().done)
 }
 
 function limitHand(sets, eyes, all, melds, drew) {

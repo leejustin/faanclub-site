@@ -6,14 +6,14 @@
     <title>Faan Club · Learn and play Hong Kong mahjong</title>
     <meta
       name="description"
-      content="Learn Hong Kong mahjong with Faan Club. Play solo or with friends on iPhone and iPad, or try a hand, practice your discards and count faan in your browser."
+      content="Learn Hong Kong mahjong with Faan Club for iPhone and iPad. Use the scoring chart and faan calculator here without downloading the app."
     />
     <meta name="apple-itunes-app" content="app-id=6823832084" />
     <meta name="theme-color" content="#fbf6e9" />
     <meta property="og:title" content="Faan Club · Want to play mahjong?" />
     <meta
       property="og:description"
-      content="Can you spot the matching cats? Learn a little Hong Kong mahjong, try a hand, and see why I made Faan Club."
+      content="Meet the cat from One Bamboo, take a look inside the app and check your score with the Hong Kong mahjong scoring chart and faan calculator."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
@@ -33,7 +33,6 @@
     <script type="module" src="js/chrome.js"></script>
     <script type="module" src="js/lesson.js"></script>
     <script type="module" src="js/gallery.js"></script>
-    <script type="module" src="js/east.js"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -200,7 +199,7 @@
             <a class="store" href="https://apps.apple.com/app/id6823832084"
               ><img src="assets/app-store.svg" alt="Download Faan Club on the App Store" width="166" height="56"
             /></a>
-            <a class="try" href="play.html">Play a hand here <i class="diagonal" aria-hidden="true"></i></a>
+            <a class="tools-link" href="#tools">Scoring tools <span aria-hidden="true">↓</span></a>
           </div>
           <p class="availability">Free for iPhone and iPad, with optional Plus features.</p>
         </div>
@@ -268,83 +267,35 @@
       <article class="story wrap" id="story" aria-labelledby="story-title">
         <div class="letter">
           <header>
-            <p class="byline">Why I made Faan Club <span>by Justin Lee</span></p>
+            <p class="byline">A note from Justin Lee</p>
             <h2 id="story-title">A little heavy for a <em>souvenir.</em></h2>
           </header>
           <p>
-            My parents aren’t big on saying “I love you” out loud. But they knew I’d been playing mahjong, so they
-            lugged a whole set home from a trip to Asia.
+            My parents don’t say much about how they feel. They just do things for you. When they heard I’d been
+            playing mahjong, they lugged a whole set home from a trip to Asia.
           </p>
           <p>If you’ve ever picked up a mahjong set, you know how much love that is.</p>
-
           <p>
-            I love going over to a friend’s house to play Hong Kong mahjong. You can get a lot of catching up done
-            while you’re waiting for someone to decide what to throw away.
+            I started playing at friends’ houses. It was a good excuse to get together and catch up. I didn’t
+            expect mahjong to bring me closer to my parents.
           </p>
           <p>
-            I’ve also played with folks in San Francisco’s Chinatown and at the Asian Art Museum. I can sit down
-            across from someone my parents’ age and we’ve got something in common before we even know each other’s
-            names.
+            These days I play with people of all ages at local events, like the ones in San Francisco’s Chinatown
+            and at the Asian Art Museum.
           </p>
           <p>
-            I got into mahjong to hang out with my friends. I didn’t expect it to bring me closer to my parents,
-            too.
+            I started hosting games at home and at work. The games at work grew into a mahjong club, and I found
+            myself teaching a lot of people how to play.
           </p>
           <p>
-            I started hosting games at home and at work. Then I started a mahjong club at the office, and all of a
-            sudden I was teaching a lot of people how to play.
+            Counting points, or <em>faan</em>, was the hardest part to teach. I’d struggled with it myself. Once I
+            got the hang of it, I finally understood why I’d keep one tile over another.
           </p>
           <p>
-            The hardest part for me to teach is how to count points, or <em>faan</em> (番). It’s also the part
-            that changed how I play.
+            I kept thinking about the moment a friend leans over and asks, “Would you keep this one?” I built the
+            coach in Faan Club so they could ask that even when they were practicing on their own.
           </p>
-          <p>
-            Take these three East tiles. You get one faan if you’re sitting East and one if it’s the East round.
-          </p>
-          <figure class="example" aria-label="Scoring three East tiles">
-            <div class="example-tiles">
-              <img src="assets/tiles/27.svg" alt="East" width="62" height="84" />
-              <img src="assets/tiles/27.svg" alt="East" width="62" height="84" />
-              <img src="assets/tiles/27.svg" alt="East" width="62" height="84" />
-            </div>
-            <div class="example-controls" hidden>
-              <label>Your seat<select id="seat" aria-label="Your seat"></select></label>
-              <label>Round<select id="round" aria-label="Round"></select></label>
-            </div>
-            <output id="points" for="seat round">2 faan</output>
-            <figcaption>Three East tiles when you’re sitting East in the East round.</figcaption>
-          </figure>
-          <p>
-            The funny thing is, we usually talk about this at the <em>end</em> of a hand. It would’ve been nice to
-            know back when you picked up your <em>first</em> East and wondered whether to keep it.
-          </p>
-          <p>
-            When I’m teaching three people at once, I wish I could sit next to each of them for that decision.
-          </p>
-          <p>
-            That’s why I made <a href="#app">Faan Club</a>. You can play a hand on your own, get a little help
-            deciding what to discard and see how the points add up when someone wins.
-          </p>
-          <figure class="coach-tip">
-            <button
-              class="capture"
-              type="button"
-              aria-label="Enlarge the East Wind coach tip"
-              aria-haspopup="dialog"
-              data-focus="0.72"
-            >
-              <img
-                src="assets/app/east.webp"
-                loading="lazy"
-                alt="In Faan Club, the coach points out that the other three East Wind tiles are already out."
-                width="1870"
-                height="861"
-              />
-            </button>
-            <figcaption>Here I’d let the East go. The other three are already on the table.</figcaption>
-          </figure>
-          <p>I hope the next time a friend asks, “Want to come over and play?” you’ll say yes.</p>
-          <p class="signoff">Justin <img src="assets/seal.svg" alt="" width="36" height="36" /></p>
+          <p class="signoff">Justin</p>
           <p class="ps">P.S. My parents ordered me a mahjong table, too.</p>
         </div>
       </article>
@@ -354,8 +305,8 @@
           <div class="about">
             <h2 id="tour-title">Between games.</h2>
             <p>
-              Try ten quick discards in a speed round. Or put a hand from last night into the hand explainer and
-              see where every faan came from.
+              In the app, you can play a hand on your own or try a speed round to get quicker at choosing which
+              tile to discard. The hand explainer shows how the points add up.
             </p>
             <a class="store" href="https://apps.apple.com/app/id6823832084"
               ><img src="assets/app-store.svg" alt="Download Faan Club on the App Store" width="166" height="56"
@@ -419,29 +370,19 @@
       </dialog>
       <section class="tools wrap" id="tools" aria-labelledby="tools-title">
         <div class="section-intro">
-          <h2 id="tools-title">Play here, too.</h2>
-          <p>These tools are free to use in your browser.</p>
+          <h2 id="tools-title">Scoring tools</h2>
+          <p>Check a score right here without downloading the app.</p>
         </div>
         <div class="tool-grid">
-          <a href="play.html">
-            <h3>Play solo</h3>
-            <p>Play a hand against three bots. Ask for a hint if you get stuck.</p>
-            <i class="diagonal"></i>
-          </a>
-          <a href="speed.html">
-            <h3>Speed drill</h3>
-            <p>Practice spotting which tile to discard in ten timed hands.</p>
-            <i class="diagonal"></i>
-          </a>
           <a href="scoring.html">
             <h3>Scoring chart</h3>
-            <p>Look up a pattern and see an example with real tiles.</p>
-            <i class="diagonal"></i>
+            <p>See what each pattern looks like and how many faan it’s worth.</p>
+            <i class="diagonal" aria-hidden="true"></i>
           </a>
           <a href="calculator.html">
             <h3>Faan calculator</h3>
-            <p>Enter your tiles and see where each faan comes from.</p>
-            <i class="diagonal"></i>
+            <p>Enter your tiles to see the total and where each faan comes from.</p>
+            <i class="diagonal" aria-hidden="true"></i>
           </a>
         </div>
       </section>

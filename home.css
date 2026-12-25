@@ -46,7 +46,7 @@ h1 em {
   display: block;
   width: 166px;
 }
-.try {
+.tools-link {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -55,8 +55,9 @@ h1 em {
   min-height: 44px;
   white-space: nowrap;
 }
-.try .diagonal {
-  font-size: 0.9em;
+.tools-link span {
+  font-size: 1.2em;
+  line-height: 1;
 }
 .availability {
   font-size: 14px;
@@ -196,13 +197,6 @@ h1 em {
   color: var(--red);
   letter-spacing: 0.002em;
 }
-.byline span {
-  display: inline-block;
-  font-weight: 460;
-  margin-left: 0.65em;
-  color: var(--muted);
-}
-
 .letter {
   width: min(100%, var(--reading-width));
   margin: 0 auto;
@@ -218,21 +212,6 @@ h1 em {
   text-wrap: balance;
 }
 .story .signoff {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.signoff img {
-  transform: rotate(-5deg);
-  width: 1.1em;
-}
-.letter a {
-  color: var(--red);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-.story .signoff {
   font-style: italic;
   font-size: 1.42em;
   font-weight: 500;
@@ -242,86 +221,6 @@ h1 em {
 .story .ps {
   font-size: 0.93em;
   margin-top: 1em;
-}
-.example {
-  border-block: 1px solid #32654e59;
-  margin-block: 1.5em;
-  padding-block: 1.2em 1em;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  flex-wrap: wrap;
-}
-.example-tiles,
-.example-controls {
-  display: flex;
-}
-.example-tiles {
-  gap: 4px;
-  padding-bottom: 7px;
-}
-.example-tiles img {
-  width: clamp(45px, 4.4vw, 62px);
-  background: #fffbee;
-  border: 1.5px solid var(--ink);
-  box-shadow:
-    0 3px 0 #efd7a9,
-    0 6px 0 var(--jade),
-    0 7px 0 var(--ink);
-  border-radius: 10%;
-}
-.example-controls {
-  gap: 20px;
-}
-.example label {
-  font: 570 15px/1.4 var(--sans);
-  color: var(--muted);
-}
-.example select {
-  display: block;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid;
-  border-radius: 0;
-  font: 540 19px/1.2 var(--sans);
-  padding: 0;
-  color: var(--ink);
-  cursor: pointer;
-  width: 5.4em;
-  height: 44px;
-}
-#points {
-  font: italic 530 clamp(32px, 2.8vw, 42px)/1 var(--head);
-  color: var(--red);
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-.example figcaption {
-  width: 100%;
-  color: var(--muted);
-  font: 460 15px/1.45 var(--sans);
-  letter-spacing: 0;
-}
-
-.coach-tip {
-  margin: 1.4em 0 1.6em;
-}
-.coach-tip button {
-  width: 100%;
-  display: block;
-  cursor: zoom-in;
-}
-.coach-tip img {
-  aspect-ratio: 1870 / 861;
-  width: 100%;
-  border-radius: 14px;
-}
-.coach-tip figcaption {
-  font: 470 15px/1.45 var(--sans);
-  letter-spacing: 0;
-  color: var(--muted);
-  margin-top: 12px;
 }
 .tour {
   display: grid;
@@ -441,7 +340,7 @@ html:has(.viewer[open]) {
 }
 .tool-grid a {
   display: grid;
-  grid-template-columns: 31% 1fr 18px;
+  grid-template-columns: max(10.25rem, 31%) 1fr 18px;
   align-items: center;
   column-gap: 22px;
   border-bottom: 1px solid var(--line);
@@ -460,6 +359,7 @@ html:has(.viewer[open]) {
 }
 .tool-grid p {
   color: var(--muted);
+  text-wrap: balance;
 }
 @media (hover: hover) {
   .tool-grid a:hover h3,
@@ -468,7 +368,7 @@ html:has(.viewer[open]) {
   }
 
   .features button:hover,
-  .try:hover {
+  .tools-link:hover {
     color: var(--red);
   }
 }
@@ -479,7 +379,7 @@ html:has(.viewer[open]) {
   .intro .store {
     width: 145px;
   }
-  .intro .try {
+  .intro .tools-link {
     font-size: 16px;
   }
   .features {
@@ -537,15 +437,6 @@ html:has(.viewer[open]) {
   .letter {
     padding: 42px 0 3em;
   }
-  .example {
-    gap: 16px;
-  }
-  .example-controls {
-    gap: 16px;
-  }
-  .example select {
-    width: 4.6em;
-  }
   .tour,
   .tools {
     display: flex;
@@ -590,7 +481,7 @@ html:has(.viewer[open]) {
   .intro .store {
     width: 142px;
   }
-  .intro .try {
+  .intro .tools-link {
     font-size: 15px;
   }
   .availability {
@@ -618,32 +509,6 @@ html:has(.viewer[open]) {
   }
   .story h2 {
     font-size: clamp(37px, 9.4vw, 48px);
-  }
-  .coach-tip figcaption {
-    font-size: 14px;
-    margin-top: 9px;
-  }
-  .example-tiles {
-    gap: 3px;
-  }
-  .example-tiles img {
-    width: clamp(35px, 11vw, 54px);
-  }
-  .example-controls {
-    order: 1;
-    width: 100%;
-    gap: 24px;
-  }
-  .example-controls label,
-  .example-controls select {
-    width: 100%;
-  }
-  .example figcaption {
-    order: 2;
-    font-size: 14px;
-  }
-  #points {
-    font-size: clamp(32px, 9.6vw, 42px);
   }
   .tour {
     padding-block: 42px 34px;
@@ -687,7 +552,7 @@ html:has(.viewer[open]) {
   .features button {
     font-size: 12px;
   }
-  .intro .try {
+  .intro .tools-link {
     font-size: 14px;
   }
   .actions {
