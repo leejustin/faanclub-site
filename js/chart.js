@@ -24,7 +24,7 @@ function render() {
       count += rows.length
       if (!rows.length) return ''
       return `<section class="patterns">
-      <h2>${title}<small>${title === limit ? 'Replaces all other faan' : 'Faan'}</small></h2>
+      <h2>${title}<small>${title === limit ? '10 faan total' : 'Faan'}</small></h2>
       ${rows
         .map(([key, p]) => {
           const groups = ['ownFlower', 'ownSeason', 'flowers', 'seasons'].includes(key)
@@ -40,7 +40,7 @@ function render() {
     </section>`
     })
     .join('')
-  document.querySelector('#count').textContent = count + ' patterns'
+  document.querySelector('#count').textContent = count === 1 ? '1 pattern' : count + ' patterns'
   document.querySelector('#no-matches').hidden = count !== 0
 }
 

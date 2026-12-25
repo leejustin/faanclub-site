@@ -13,7 +13,7 @@
     <meta property="og:title" content="Faan Club · Want to play mahjong?" />
     <meta
       property="og:description"
-      content="Meet the cat from One Bamboo, take a look inside the app and check your score with the Hong Kong mahjong scoring chart and faan calculator."
+      content="I made Faan Club to teach my friends Hong Kong mahjong. You can use the scoring chart and faan calculator here without the app."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
@@ -21,7 +21,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="A waving cat coach invites you to find a pair among five Faan Club tiles."
+      content="A cat in round glasses waves from behind five mahjong tiles. Two of the tiles match."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.png" />
@@ -31,8 +31,8 @@
     <link rel="stylesheet" href="home.css?v=4" />
     <link rel="stylesheet" href="lesson.css" />
     <script type="module" src="js/chrome.js?v=2"></script>
-    <script type="module" src="js/lesson.js"></script>
-    <script type="module" src="js/gallery.js?v=3"></script>
+    <script type="module" src="js/lesson.js?v=2"></script>
+    <script type="module" src="js/gallery.js?v=4"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -198,7 +198,7 @@
             /></a>
             <a class="tools-link" href="#tools">Scoring tools <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="availability">Free for iPhone and iPad, with optional Plus features.</p>
+          <p class="availability">Free on iPhone and iPad. Plus is optional.</p>
         </div>
       </section>
       <section id="app" class="app-tour" aria-labelledby="screen-title">
@@ -208,7 +208,7 @@
               <img
                 id="preview"
                 src="assets/app/coach.webp"
-                alt="A coach tip about discarding the White Dragon."
+                alt="The coach suggests discarding the White Dragon and shows two other options."
                 width="1640"
                 height="755"
                 loading="lazy"
@@ -219,16 +219,16 @@
                 type="button"
                 aria-pressed="false"
                 data-screen="table"
-                data-alt="A hand in progress at the Faan Club table on iPhone."
+                data-alt="You’re one tile away from winning. A Green Dragon or a White Dragon would do it."
               >
-                <img src="assets/app/table.webp" width="1870" height="861" alt="" />Table
+                <img src="assets/app/table.webp" width="1870" height="861" alt="" />Solo
               </button>
               <button
                 type="button"
                 aria-pressed="true"
                 data-screen="coach"
                 data-focus="0.72"
-                data-alt="A coach tip about discarding the White Dragon."
+                data-alt="The coach suggests discarding the White Dragon and shows two other options."
               >
                 <img src="assets/app/coach.webp" width="1640" height="755" alt="" />Coach
               </button>
@@ -237,7 +237,7 @@
                 aria-pressed="false"
                 data-screen="daily"
                 data-focus="0.8"
-                data-alt="A daily discard puzzle with a three-faan minimum."
+                data-alt="This daily hand needs 3 faan to win. You have nine tiles in the dots suit."
               >
                 <img src="assets/app/daily.webp" width="1640" height="755" alt="" />Daily hand
               </button>
@@ -245,7 +245,7 @@
                 type="button"
                 aria-pressed="false"
                 data-screen="cafe"
-                data-alt="A game with Cat café tiles on midnight felt."
+                data-alt="The 7 Bamboo tile is raised above the others. It has seven fish on it."
               >
                 <img src="assets/app/cafe.webp" width="1640" height="755" alt="" />Cat café
               </button>
@@ -254,12 +254,13 @@
 
           <div class="inside-copy">
             <div aria-live="polite" aria-atomic="true">
-              <h2 id="screen-title">Which tile should I discard?</h2>
+              <h2 id="screen-title">Keep the White Dragon?</h2>
               <p id="screen-copy">
-                Tap Coach for a second opinion. If you had a different tile in mind, you can compare the two.
+                The coach would let this one go. You’d need two more to score a point, and at this table
+                any complete hand wins.
               </p>
             </div>
-            <button class="all-screens" type="button" aria-haspopup="dialog">See all app screenshots</button>
+            <button class="all-screens" type="button" aria-haspopup="dialog">See all screenshots</button>
           </div>
         </div>
       </section>
@@ -304,8 +305,9 @@
               The aunties haven’t said a word and I’m already worried I’m holding up the table.
             </p>
             <p>
-              In the app, try <strong>Speed round</strong>. Pick a tile to discard from each of ten hands and see
-              how fast you are. Start with eight seconds a hand, then try five or three.
+              In <strong>Speed round</strong>, the app deals you ten hands in a row. Give yourself eight,
+              five or three seconds to pick each discard. Or leave the time limit off and see how long you
+              actually take.
             </p>
             <a class="store" href="https://apps.apple.com/app/id6823832084"
               ><img src="assets/app-store.svg" alt="Download Faan Club on the App Store" width="166" height="56"
@@ -329,7 +331,7 @@
               <span class="practice-screen">
                 <img
                   src="assets/app/practice.webp"
-                  alt="Open Practice in Faan Club. Speed round is the fourth option under Today’s practice."
+                  alt="Speed round is fourth on the list under Today’s practice."
                   width="854"
                   height="1856"
                   loading="lazy"
@@ -351,12 +353,12 @@
           <img
             src="assets/app/home.webp"
             loading="lazy"
-            alt="Start a game, invite friends or open the daily hand."
+            alt="The Play tab lets you pick up where you left off or start a new table."
           />
           <img
             src="assets/app/explainer.webp"
             loading="lazy"
-            alt="A five-faan hand broken down into Red dragon, Half flush and No flowers."
+            alt="The hand explainer shows 3 faan for a half flush, 1 for Red Dragons and 1 for no flowers."
           />
         </div>
         <p class="description" aria-live="polite"></p>
@@ -370,17 +372,17 @@
       <section class="tools wrap" id="tools" aria-labelledby="tools-title">
         <div class="section-intro">
           <h2 id="tools-title">Scoring tools</h2>
-          <p>Check a score right here without downloading the app.</p>
+          <p>You can use both without downloading the app.</p>
         </div>
         <div class="tool-grid">
           <a href="scoring.html">
             <h3>Scoring chart</h3>
-            <p>See what each pattern looks like and how many faan it’s worth.</p>
+            <p>Look up what a half flush is worth or when your wind counts twice.</p>
             <i class="diagonal" aria-hidden="true"></i>
           </a>
           <a href="calculator.html">
             <h3>Faan calculator</h3>
-            <p>Enter your tiles to see the total and where each faan comes from.</p>
+            <p>Enter your winning hand to see how the faan add up.</p>
             <i class="diagonal" aria-hidden="true"></i>
           </a>
         </div>

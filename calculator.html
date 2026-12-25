@@ -6,7 +6,7 @@
     <title>Hong Kong mahjong faan calculator · Faan Club</title>
     <meta
       name="description"
-      content="Use real mahjong tiles to score a hand. Set your winds, declared sets, flowers and winning draw, then check the three-faan minimum."
+      content="Enter a winning Hong Kong mahjong hand to see how many faan it scores and whether it meets your table’s minimum."
     />
     <meta name="apple-itunes-app" content="app-id=6823832084" />
     <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="site.css?v=2" />
     <link rel="stylesheet" href="tools.css" />
     <script type="module" src="js/chrome.js?v=2"></script>
-    <script type="module" src="js/calculator.js"></script>
+    <script type="module" src="js/calculator.js?v=2"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -24,7 +24,7 @@
       <header class="tool-title">
         <div>
           <h1>Faan calculator</h1>
-          <p>Add your tiles, including the winning tile. Tap a tile in your hand to take it out.</p>
+          <p>Enter the whole hand, including the tile you won on. Tap any tile in your hand to remove it.</p>
         </div>
         <img src="assets/art/calculator.webp" width="112" height="112" alt="" />
       </header>
@@ -34,7 +34,7 @@
           <div class="rack felt">
             <div class="bar">
               <h2>Your hand <small id="used"></small></h2>
-              <button id="example">Try an example</button>
+              <button id="example">Try a half flush</button>
               <button id="undo">Undo</button><button id="clear">Clear</button>
             </div>
             <div class="hand-grid" id="hand"></div>
@@ -52,7 +52,7 @@
           <div id="picker"></div>
           <div class="flower-picker">
             <h3>Flowers &amp; seasons</h3>
-            <p>Pick each bonus tile you drew. Leave these blank for no flowers.</p>
+            <p>Tap any flowers or seasons you drew. If you didn’t draw any, leave these blank.</p>
             <div id="flowers"></div>
           </div>
         </section>
@@ -65,14 +65,16 @@
               <label>Round wind<select name="round"></select></label>
             </div>
             <label
-              >Win on<select name="win">
+              >How you won<select name="win">
                 <option value="discard">Another player’s discard</option>
                 <option value="draw">Self-draw</option>
                 <option value="replacement">Kong replacement</option>
                 <option value="rob">Robbing a kong</option>
               </select></label
             >
-            <label class="check"><input type="checkbox" name="last" />Last live tile or its discard</label>
+            <label class="check"
+              ><input type="checkbox" name="last" />Won on the last draw or the discard that followed it</label
+            >
             <label
               >Minimum to win<select name="minimum">
                 <option value="0">Any complete hand</option>
@@ -83,11 +85,11 @@
               ><input type="checkbox" name="countFlowers" />Count drawn flowers and seasons toward the
               minimum</label
             >
-            <label class="check"><input type="checkbox" name="sevenPairs" />Allow seven distinct pairs</label>
+            <label class="check"><input type="checkbox" name="sevenPairs" />Allow seven different pairs</label>
           </form>
           <p class="house-note">
-            Faan Club rules cap the score at 10. No flowers counts toward the minimum.
-            <a href="scoring.html">See scoring chart</a>
+            A hand can score up to 10 faan. The point for no flowers always counts toward the minimum.
+            <a href="scoring.html">See the scoring chart</a>
           </p>
         </aside>
       </div>

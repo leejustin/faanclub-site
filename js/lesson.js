@@ -16,7 +16,7 @@ const lessons = [
     prompt: message.textContent,
     answers: [1, 4],
     hint: 'Find the two sitting cats.',
-    progress: ['Now find its twin!'],
+    progress: ['Where’s the other one?'],
     success: 'That’s a pair!',
   },
   {
@@ -30,8 +30,8 @@ const lessons = [
     prompt: 'Tap three that match.',
     answers: [0, 2, 4],
     hint: 'Look for puppy faces.',
-    progress: ['Two more faces!', 'One more puppy!'],
-    success: 'Three alike make a pung!',
+    progress: ['Two more to go.', 'One more puppy!'],
+    success: 'That’s a pung!',
   },
   {
     tiles: [
@@ -46,7 +46,7 @@ const lessons = [
     ordered: true,
     hint: 'Start with one flower.',
     progress: ['Now two flowers.', 'Now three flowers.'],
-    success: 'That run is a chow!',
+    success: 'That run is a chow.',
   },
   {
     tiles: [
@@ -59,7 +59,7 @@ const lessons = [
     prompt: 'Which tile has no match?',
     answers: [2],
     hint: 'There’s just one teapot.',
-    success: 'Two pairs left!',
+    success: 'You kept both pairs!',
     discard: true,
   },
 ]

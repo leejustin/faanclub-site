@@ -11,17 +11,17 @@ const screenTitle = document.querySelector('#screen-title')
 const screenCopy = document.querySelector('#screen-copy')
 const screens = {
   table: [
-    'A game for one',
-    'Lin, Fong and Uncle Chan take the other three seats. They’re computer players, so take as long as you like.',
+    'Play by yourself',
+    'Lin, Fong and Uncle Chan are computer players. They’ll wait while you figure out which tile you need to win.',
   ],
   coach: [screenTitle.textContent, screenCopy.textContent.trim()],
   daily: [
     'The daily hand',
-    'You need three faan to win this one. Pick a discard, then see what the coach would do.',
+    'The first puzzle of the day is the same for everyone. You need three faan to win this one. What would you discard?',
   ],
   cafe: [
-    'Cat café',
-    'Count the cats for dots and the fish for bamboo. The ginger cat from the top of the page is One Bamboo.',
+    'Cat café tiles',
+    'See the seven fish on the tile sticking up? That’s 7 Bamboo. For dots, count the cats.',
   ],
 }
 let selected = 0

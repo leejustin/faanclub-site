@@ -6,7 +6,7 @@
     <title>Hong Kong mahjong scoring chart · Faan Club</title>
     <meta
       name="description"
-      content="Check the faan value of Hong Kong mahjong hands, dragon and wind sets, flower bonuses and limit hands with illustrated examples."
+      content="Look up Hong Kong mahjong hands by name, see what they’re worth in faan and open an example in the calculator."
     />
     <meta name="apple-itunes-app" content="app-id=6823832084" />
     <meta property="og:image" content="https://leejustin.github.io/faanclub-site/assets/share.jpg" />
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="site.css?v=2" />
     <link rel="stylesheet" href="tools.css" />
     <script type="module" src="js/chrome.js?v=2"></script>
-    <script type="module" src="js/chart.js"></script>
+    <script type="module" src="js/chart.js?v=2"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -25,36 +25,34 @@
         <div>
           <h1>Scoring chart</h1>
           <p>
-            Each pattern earns points called faan. Select an example to see the full score in the
+            Each row shows the points (faan) for one pattern. Tap it to score the whole hand in the
             <a href="calculator.html">calculator</a>.
           </p>
         </div>
         <img src="assets/art/book.webp" width="112" height="112" alt="" />
       </header>
       <details class="notes">
-        <summary>How Faan Club counts faan</summary>
+        <summary>How to count a hand</summary>
         <div>
           <p>
-            Most winning hands have four sets and a pair. A chow is three consecutive numbers of one suit. A pung
-            is three matching tiles, and a kong is four.
+            Most winning hands have four sets and a pair. A chow is a run of three in the same suit, like 4, 5
+            and 6 of bamboo. A pung is three matching tiles. A kong is four.
           </p>
           <p>
-            Add up the patterns, up to 10 faan. A limit hand scores 10 on its own. Each example below shows a
-            complete hand, but its row only lists the named pattern’s value.
+            In <a href="calculator.html?example=half">this hand</a>, you get 3 faan for a half flush, 1 for
+            three Red Dragons and 1 for no flowers. That’s 5 faan altogether.
           </p>
           <p>
-            At a beginner table any complete hand can win. At a three-faan table, no flowers counts toward the
-            minimum. Drawn flowers and seasons add to the total but only count toward the minimum if you turn that
-            rule on.
+            In Faan Club, a hand can score up to 10 faan. A limit hand scores 10 on its own.
           </p>
           <p>
-            These are Faan Club’s Hong Kong house rules. Check with your table about variations such as seven
-            pairs.
+            At a beginner table, any complete hand can win. If you play with a 3-faan minimum, the point for
+            no flowers always counts toward it. Ask your table whether flower and season bonuses count too.
           </p>
         </div>
       </details>
       <div class="filters">
-        <input id="search" type="search" aria-label="Search patterns" placeholder="Find a pattern, e.g. flush" />
+        <input id="search" type="search" aria-label="Search patterns" placeholder="Try “flush” or “wind”" />
         <select id="category" aria-label="Filter patterns">
           <option value="">All patterns</option>
         </select>
@@ -62,8 +60,8 @@
       </div>
       <p class="sr" role="status" id="count"></p>
       <div id="chart"></div>
-      <p id="no-matches" hidden>No matching patterns. <button class="text-btn" id="reset">Show all</button></p>
-      <noscript>Turn on JavaScript to see the interactive scoring chart.</noscript>
+      <p id="no-matches" hidden>No matches. <button class="text-btn" id="reset">Show all patterns</button></p>
+      <noscript>Turn on JavaScript to see the chart.</noscript>
     </main>
     <club-footer></club-footer>
   </body>

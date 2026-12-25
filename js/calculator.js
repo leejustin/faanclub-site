@@ -13,11 +13,11 @@ let hand = empty()
 let mode = 'tile'
 const used = () => hand.tiles.length + 3 * hand.melds.length
 const modes = {
-  tile: 'Add concealed tiles one at a time. For a called set, choose its type above.',
-  chow: 'Choose the lowest tile in the three-tile run you called.',
-  pung: 'Choose a tile to add three matching tiles as a called set.',
-  kong: 'Choose a tile to add four matching tiles as an open kong.',
-  concealed: 'Choose a tile to add four matching tiles as a concealed kong.',
+  tile: 'Tap once for each tile. For a set you called, pick Chow, Pung or Kong first.',
+  chow: 'Tap the lowest tile in the run. For 4, 5 and 6 of bamboo, tap 4 Bamboo.',
+  pung: 'Tap the tile once to add all three face up.',
+  kong: 'Tap once to add all four face up. A kong takes up three spaces in your hand.',
+  concealed: 'If you drew all four yourself, tap the tile once to add the whole kong.',
 }
 
 function load(state) {
@@ -59,25 +59,31 @@ function score() {
   const result = scoreHand(state)
   let help = ''
   if (state.win === 'replacement' && !state.melds.some((m) => m.tiles.length === 4)) {
-    help = 'Add the kong before scoring a replacement draw.'
+    help = 'Add your kong or change “How you won” below.'
   } else if (need) {
-    help = `Add ${need} more tile${need === 1 ? '' : 's'} to score this hand.`
+    help = need === 14 ? 'Add your tiles or try a half flush.' : `Add ${need} more tile${need === 1 ? '' : 's'}.`
   } else if (!result) {
-    help =
-      'These tiles don’t form a winning hand. Check the sets and pair, or allow seven pairs in Table rules.'
+    const pairs = !state.sevenPairs && scoreHand({ ...state, sevenPairs: true })
+    help = pairs
+      ? 'You have seven pairs. If your table allows them, check “Allow seven different pairs” below.'
+      : 'These tiles don’t make a winning hand. Check the tiles and any sets you called.'
   }
   const title = result ? result.total + ' faan' : need ? 'Your score' : 'Check your hand'
   if (result && state.minimum) {
-    help = result.legal
-      ? 'Meets the 3-faan minimum.'
-      : `Only ${result.qualifying} of the required 3 faan count toward the minimum.`
+    if (result.legal) {
+      help = `This hand meets the ${state.minimum}-faan minimum.`
+    } else {
+      help = `You need ${state.minimum - result.qualifying} more faan to win.`
+      if (result.qualifying < result.total)
+        help += ' Flower and season bonuses don’t count toward the minimum at this table.'
+    }
   }
   $('score').innerHTML = `<h2>${title}</h2>
     ${help ? `<p class="${!need && !result?.legal ? 'error' : ''}">${help}</p>` : ''}
     ${result ? `<div class="mini">${grouped(result.groups)}</div>${scoreLines(result)}` : ''}
     <a class="back" href="#hand">Back to tiles ↑</a>`
   $('summary').textContent = result
-    ? title + (result.legal ? ' · View score ↓' : ' · Below minimum ↓')
+    ? title + (result.legal ? ' · See how it adds up ↓' : ' · Below minimum ↓')
     : need
       ? 'Change table rules ↓'
       : 'Check your hand ↓'
@@ -105,7 +111,8 @@ function render() {
     button.setAttribute('aria-pressed', mode === button.dataset.mode)
     button.disabled = button.dataset.mode !== 'tile' && total > 11
   }
-  $('mode-help').textContent = modes[mode]
+  $('mode-help').textContent =
+    total === 14 ? 'Check your seat wind, round wind and how you won under Table rules.' : modes[mode]
   for (const button of $('picker').querySelectorAll('button')) {
     const n = Number(button.dataset.pick)
     const tiles = options(n)
