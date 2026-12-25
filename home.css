@@ -206,13 +206,14 @@ h1 em {
   padding: clamp(48px, 5vw, 80px) 0 3.6em;
 }
 .story h2 {
-  margin-bottom: 0.6em;
-  font-size: clamp(42px, 4.6vw, 64px);
-  font-variation-settings: "opsz" 74;
-  font-weight: 515;
-  line-height: 1.04;
+  margin-bottom: 0.73em;
+  font-size: 1.36em;
+  font-variation-settings: "opsz" 32;
+  font-weight: 440;
+  line-height: 1.25;
+  letter-spacing: -0.024em;
   color: var(--ink);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .story .signoff {
   font-style: italic;
@@ -589,9 +590,6 @@ html:has(.viewer[open]) {
   }
   .letter {
     padding-top: 32px;
-  }
-  .story h2 {
-    font-size: clamp(37px, 9.4vw, 48px);
   }
   .tour {
     padding-block: 42px 34px;
